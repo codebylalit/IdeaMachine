@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   FilmStrip,
@@ -28,6 +28,7 @@ const STUDIO_QUOTES = [
 ] as const;
 
 export function Hero({ onQuickSelectMode }: HeroProps) {
+  const underlineGradientId = useId();
   const [starSpins, setStarSpins] = useState(0);
   const [miniStarSpins, setMiniStarSpins] = useState(0);
   const [sparkleTwists, setSparkleTwists] = useState(0);
@@ -258,7 +259,57 @@ export function Hero({ onQuickSelectMode }: HeroProps) {
                 <span className="relative z-10 font-serif italic font-bold">
                   effort.
                 </span>
-                <span className="absolute inset-x-0 bottom-1 h-4 sm:h-5 -z-0 bg-sage-green -rotate-1 border border-ink/60 rounded-xs" />
+                <svg
+                  viewBox="0 0 220 24"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-1.5 sm:-bottom-2.5 -left-2 -right-2 h-4 sm:h-5 w-[calc(100%+1rem)] overflow-visible"
+                >
+                  <defs>
+                    <linearGradient
+                      id={underlineGradientId}
+                      gradientUnits="userSpaceOnUse"
+                      x1="0"
+                      y1="0"
+                      x2="220"
+                      y2="24"
+                    >
+                      <stop offset="0%" stopColor="var(--underline-start)" />
+                      <stop offset="50%" stopColor="var(--underline-mid)" />
+                      <stop offset="100%" stopColor="var(--underline-end)" />
+                    </linearGradient>
+                  </defs>
+                  <motion.path
+                    d="M18 7.5 L202 12.5"
+                    stroke={`url(#${underlineGradientId})`}
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    opacity="0.9"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.9 }}
+                    transition={{ duration: 0.35, delay: 0.25, ease: "easeOut" }}
+                  />
+                  <motion.path
+                    d="M20 11.5 L198 5.5"
+                    stroke={`url(#${underlineGradientId})`}
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    opacity="0.82"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.82 }}
+                    transition={{ duration: 0.32, delay: 0.42, ease: "easeOut" }}
+                  />
+                  <motion.path
+                    d="M3 19 Q110 15.5 217 14"
+                    stroke={`url(#${underlineGradientId})`}
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.42, delay: 0.56, ease: "easeOut" }}
+                  />
+                </svg>
               </span>
             </span>
           </motion.h1>

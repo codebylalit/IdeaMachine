@@ -24,10 +24,7 @@ export function IdeaMachineLogo({ light = false }: { light?: boolean }) {
     >
       <span className="font-extrabold">idea</span>
       <span
-        className={`mx-1 inline-flex items-center justify-center rounded-md border-[1.5px] px-1.5 py-0.5 font-pixel text-sm sm:text-base shadow-[2px_2px_0px_#252321] ${light
-          ? "border-[#252321] bg-[#FFF0A6] text-[#252321]"
-          : "border-ink bg-butter-yellow text-ink"
-          }`}
+        className="mx-1 inline-flex items-center justify-center rounded-md border-[1.5px] border-[#252321] bg-[#FFF0A6] px-1.5 py-0.5 font-pixel text-sm sm:text-base text-[#252321] shadow-[2px_2px_0px_#252321]"
       >
         m
       </span>

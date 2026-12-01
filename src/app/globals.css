@@ -15,6 +15,9 @@
   --footer-bg: #252321;
   --danger: #B91C1C;
   --white: #FFFFFF;
+  --underline-start: #DF6B93;
+  --underline-mid: #E09F24;
+  --underline-end: #4FA189;
 }
 
 html.dark {
@@ -31,6 +34,9 @@ html.dark {
   --shadow-ink: rgba(6, 5, 5, 0.55);
   --footer-bg: #100E0D;
   --danger: #FCA5A5;
+  --underline-start: #F5CFDB;
+  --underline-mid: #FFF0A6;
+  --underline-end: #A7DCE2;
 }
 
 @theme inline {

@@ -6,7 +6,7 @@ import { IdeaMachineLogo } from "@/components/Navbar";
 import { PixelHand } from "@/components/ScrapbookDecor";
 
 const GITHUB_REPO_URL = "https://github.com/lalit/idea-machine";
-const TYPING_WORD = "typing";
+const TYPING_WORD = "typing.";
 
 const LIVE_DOTS = [
   { colorClass: "text-[#FFF0A6]", delay: 0 },
@@ -107,7 +107,6 @@ export function Footer() {
                   />
                 </span>
               </span>
-              <span className="bubble-letter-light ml-1">.</span>
             </span>
             <span aria-hidden="true" className="mt-1 block">
               <span className="font-serif italic font-semibold text-[#F5CFDB]">

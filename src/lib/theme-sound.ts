@@ -1,113 +1,99 @@
 type ThemeSoundMode = "light" | "dark";
 
-interface BouncyNote {
+interface SoothingTone {
   delay: number;
   frequency: number;
+  attack: number;
   duration: number;
   gain: number;
-  type: OscillatorType;
-  pitchScoop?: number;
-  sparkleGain?: number;
 }
 
-interface PlayfulThemeProfile {
-  popStartHz: number;
-  popMidHz: number;
-  popEndHz: number;
-  sweepStartHz: number;
-  sweepEndHz: number;
-  sweepDuration: number;
-  sweepGain: number;
-  notes: readonly BouncyNote[];
+interface SoothingThemeProfile {
+  tapStartHz: number;
+  tapEndHz: number;
+  breezeStartHz: number;
+  breezeEndHz: number;
+  breezeDuration: number;
+  breezeGain: number;
+  notes: readonly SoothingTone[];
 }
 
-const PLAYFUL_THEME_PROFILES: Record<ThemeSoundMode, PlayfulThemeProfile> = {
+const SOOTHING_PROFILES: Record<ThemeSoundMode, SoothingThemeProfile> = {
   light: {
-    // Cheerful sticker pop -> brisk chalkboard wipe up -> sunny pentatonic bounce
-    popStartHz: 260,
-    popMidHz: 680,
-    popEndHz: 520,
-    sweepStartHz: 380,
-    sweepEndHz: 2900,
-    sweepDuration: 0.42,
-    sweepGain: 0.08,
+    // Soft cushion tap -> warm morning paper breeze -> gentle felt A-maj6 bloom (A3-F#4)
+    tapStartHz: 145,
+    tapEndHz: 92,
+    breezeStartHz: 340,
+    breezeEndHz: 860,
+    breezeDuration: 0.46,
+    breezeGain: 0.035,
     notes: [
       {
-        delay: 0.035,
-        frequency: 523.25, // C5
-        duration: 0.16,
-        gain: 0.075,
-        type: "triangle",
-        pitchScoop: 0.92,
+        delay: 0.015,
+        frequency: 220.0, // A3
+        attack: 0.028,
+        duration: 0.62,
+        gain: 0.055,
       },
       {
-        delay: 0.09,
-        frequency: 659.25, // E5
-        duration: 0.18,
-        gain: 0.08,
-        type: "triangle",
-        pitchScoop: 0.94,
-      },
-      {
-        delay: 0.145,
-        frequency: 783.99, // G5
-        duration: 0.24,
-        gain: 0.085,
-        type: "sine",
-        pitchScoop: 0.95,
-        sparkleGain: 0.022,
-      },
-      {
-        delay: 0.21,
-        frequency: 1046.5, // C6 playful twinkle
-        duration: 0.34,
+        delay: 0.095,
+        frequency: 277.18, // C#4
+        attack: 0.032,
+        duration: 0.68,
         gain: 0.05,
-        type: "sine",
-        sparkleGain: 0.015,
+      },
+      {
+        delay: 0.165,
+        frequency: 329.63, // E4
+        attack: 0.035,
+        duration: 0.72,
+        gain: 0.042,
+      },
+      {
+        delay: 0.22,
+        frequency: 369.99, // F#4 gentle warm sunlit overtone
+        attack: 0.045,
+        duration: 0.75,
+        gain: 0.028,
       },
     ],
   },
   dark: {
-    // Bouncy cap-pop -> silky chalk/ink wash down -> groovy cozy twilight bounce
-    popStartHz: 480,
-    popMidHz: 220,
-    popEndHz: 330,
-    sweepStartHz: 2400,
-    sweepEndHz: 280,
-    sweepDuration: 0.45,
-    sweepGain: 0.09,
+    // Muted felt tap -> calm dusk ink wash -> deep warm descending chord (D4-A3)
+    tapStartHz: 125,
+    tapEndHz: 76,
+    breezeStartHz: 760,
+    breezeEndHz: 260,
+    breezeDuration: 0.5,
+    breezeGain: 0.038,
     notes: [
       {
-        delay: 0.035,
-        frequency: 783.99, // G5
-        duration: 0.16,
-        gain: 0.068,
-        type: "triangle",
-        pitchScoop: 1.05,
+        delay: 0.015,
+        frequency: 329.63, // E4 soft evening breath
+        attack: 0.03,
+        duration: 0.6,
+        gain: 0.045,
       },
       {
         delay: 0.095,
-        frequency: 659.25, // E5
-        duration: 0.19,
-        gain: 0.075,
-        type: "triangle",
-        pitchScoop: 1.04,
+        frequency: 293.66, // D4
+        attack: 0.035,
+        duration: 0.68,
+        gain: 0.052,
       },
       {
-        delay: 0.155,
-        frequency: 523.25, // C5
-        duration: 0.3,
-        gain: 0.085,
-        type: "sine",
-        pitchScoop: 1.03,
-        sparkleGain: 0.016,
+        delay: 0.175,
+        frequency: 220.0, // A3 warm grounding resolution
+        attack: 0.04,
+        duration: 0.78,
+        gain: 0.058,
       },
       {
-        delay: 0.155,
-        frequency: 196.0, // G3 warm marimba bass pluck
-        duration: 0.34,
-        gain: 0.075,
-        type: "sine",
+        delay: 0.175,
+        frequency: 146.83, // D3 soft velvet sub warmth
+        attack: 0.05,
+        duration: 0.82,
+        gain: 0.04,
       },
     ],
   },
@@ -140,144 +126,117 @@ function getAudioContext(): AudioContext | null {
 }
 
 /**
- * Generates and caches a textured pink-noise buffer so chalk-wipe and
- * paper-brush gestures work offline with zero network assets.
+ * Generates and caches a smoothed Brownian/pink noise buffer so the brush
+ * wash sounds airy and papery with zero high-frequency harshness.
  */
-function getChalkNoiseBuffer(ctx: AudioContext): AudioBuffer {
+function getVelvetNoiseBuffer(ctx: AudioContext): AudioBuffer {
   if (sharedNoiseBuffer && sharedNoiseBuffer.sampleRate === ctx.sampleRate) {
     return sharedNoiseBuffer;
   }
 
-  const length = Math.floor(ctx.sampleRate * 0.55);
+  const length = Math.floor(ctx.sampleRate * 0.65);
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
   const channel = buffer.getChannelData(0);
 
-  let b0 = 0;
-  let b1 = 0;
-  let b2 = 0;
+  let last = 0;
   for (let i = 0; i < length; i++) {
     const white = Math.random() * 2 - 1;
-    b0 = 0.99765 * b0 + white * 0.099046;
-    b1 = 0.963 * b1 + white * 0.2965164;
-    b2 = 0.57 * b2 + white * 1.0526913;
-    channel[i] = (b0 + b1 + b2 + white * 0.1848) * 0.14;
+    last = (last + 0.04 * white) / 1.04;
+    channel[i] = last * 2.2;
   }
 
   sharedNoiseBuffer = buffer;
   return buffer;
 }
 
-function schedulePlayfulPop(
+function scheduleFeltTap(
   ctx: AudioContext,
   destination: AudioNode,
   now: number,
-  profile: PlayfulThemeProfile
+  startHz: number,
+  endHz: number
 ): void {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
 
   osc.type = "sine";
-  osc.frequency.setValueAtTime(profile.popStartHz, now);
-  osc.frequency.exponentialRampToValueAtTime(profile.popMidHz, now + 0.022);
-  osc.frequency.exponentialRampToValueAtTime(profile.popEndHz, now + 0.044);
+  osc.frequency.setValueAtTime(startHz, now);
+  osc.frequency.exponentialRampToValueAtTime(endHz, now + 0.024);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(0.115, now + 0.004);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.048);
+  gain.gain.linearRampToValueAtTime(0.045, now + 0.004);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
 
   osc.connect(gain);
   gain.connect(destination);
   osc.start(now);
-  osc.stop(now + 0.055);
+  osc.stop(now + 0.04);
 }
 
-function scheduleChalkWipe(
+function scheduleSoftBreeze(
   ctx: AudioContext,
   destination: AudioNode,
   now: number,
-  profile: PlayfulThemeProfile
+  profile: SoothingThemeProfile
 ): void {
-  const start = now + 0.015;
-  const end = start + profile.sweepDuration;
+  const start = now + 0.01;
+  const end = start + profile.breezeDuration;
 
   const source = ctx.createBufferSource();
-  source.buffer = getChalkNoiseBuffer(ctx);
+  source.buffer = getVelvetNoiseBuffer(ctx);
 
   const filter = ctx.createBiquadFilter();
   filter.type = "bandpass";
-  filter.Q.setValueAtTime(1.5, start);
-  filter.frequency.setValueAtTime(profile.sweepStartHz, start);
-  filter.frequency.exponentialRampToValueAtTime(profile.sweepEndHz, end);
+  filter.Q.setValueAtTime(0.9, start);
+  filter.frequency.setValueAtTime(profile.breezeStartHz, start);
+  filter.frequency.exponentialRampToValueAtTime(profile.breezeEndHz, end);
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.linearRampToValueAtTime(profile.sweepGain, start + 0.075);
+  gain.gain.linearRampToValueAtTime(profile.breezeGain, start + 0.1);
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
   source.connect(filter);
   filter.connect(gain);
   gain.connect(destination);
   source.start(start);
-  source.stop(end + 0.02);
+  source.stop(end + 0.03);
 }
 
-function scheduleBouncyNote(
+function scheduleSoothingTone(
   ctx: AudioContext,
   destination: AudioNode,
   now: number,
-  note: BouncyNote
+  note: SoothingTone
 ): void {
   const start = now + note.delay;
-  const stop = start + note.duration + 0.02;
+  const peakTime = start + note.attack;
+  const end = start + note.duration;
 
   const osc = ctx.createOscillator();
-  osc.type = note.type;
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(note.frequency, start);
 
-  const startFreq = note.frequency * (note.pitchScoop ?? 1);
-  osc.frequency.setValueAtTime(startFreq, start);
-  if (note.pitchScoop && note.pitchScoop !== 1) {
-    osc.frequency.exponentialRampToValueAtTime(note.frequency, start + 0.022);
-  }
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(3200, start);
-  filter.frequency.exponentialRampToValueAtTime(1350, stop);
+  // Subtle warm low-pass softening
+  const warmFilter = ctx.createBiquadFilter();
+  warmFilter.type = "lowpass";
+  warmFilter.frequency.setValueAtTime(920, start);
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.linearRampToValueAtTime(note.gain, start + 0.01);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + note.duration);
+  gain.gain.linearRampToValueAtTime(note.gain, peakTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
-  osc.connect(filter);
-  filter.connect(gain);
+  osc.connect(warmFilter);
+  warmFilter.connect(gain);
   gain.connect(destination);
   osc.start(start);
-  osc.stop(stop);
-
-  if (note.sparkleGain) {
-    const sparkle = ctx.createOscillator();
-    sparkle.type = "sine";
-    sparkle.frequency.setValueAtTime(note.frequency * 2, start);
-
-    const sparkleGain = ctx.createGain();
-    sparkleGain.gain.setValueAtTime(0.0001, start);
-    sparkleGain.gain.linearRampToValueAtTime(note.sparkleGain, start + 0.008);
-    sparkleGain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      start + note.duration * 0.65
-    );
-
-    sparkle.connect(sparkleGain);
-    sparkleGain.connect(destination);
-    sparkle.start(start);
-    sparkle.stop(stop);
-  }
+  osc.stop(end + 0.03);
 }
 
 /**
- * Plays a playful tactile pop + radial chalk-wipe swoosh + bouncy studio
- * chime matched to Idea Machine's light/dark theme transition.
+ * Plays a soothing, low-fatigue felt chord bloom and soft paper breeze
+ * synchronized with Idea Machine's chalk-wipe theme transition.
  */
 export function playThemeSwitchSound(targetMode: ThemeSoundMode): boolean {
   try {
@@ -285,26 +244,26 @@ export function playThemeSwitchSound(targetMode: ThemeSoundMode): boolean {
     if (!ctx) return false;
 
     const now = ctx.currentTime;
-    const profile = PLAYFUL_THEME_PROFILES[targetMode];
+    const profile = SOOTHING_PROFILES[targetMode];
 
     const master = ctx.createGain();
-    master.gain.setValueAtTime(0.92, now);
+    master.gain.setValueAtTime(0.88, now);
 
     const compressor = ctx.createDynamicsCompressor();
-    compressor.threshold.setValueAtTime(-16, now);
-    compressor.knee.setValueAtTime(12, now);
-    compressor.ratio.setValueAtTime(4, now);
-    compressor.attack.setValueAtTime(0.003, now);
-    compressor.release.setValueAtTime(0.15, now);
+    compressor.threshold.setValueAtTime(-18, now);
+    compressor.knee.setValueAtTime(14, now);
+    compressor.ratio.setValueAtTime(3.5, now);
+    compressor.attack.setValueAtTime(0.006, now);
+    compressor.release.setValueAtTime(0.2, now);
 
     master.connect(compressor);
     compressor.connect(ctx.destination);
 
-    schedulePlayfulPop(ctx, master, now, profile);
-    scheduleChalkWipe(ctx, master, now, profile);
+    scheduleFeltTap(ctx, master, now, profile.tapStartHz, profile.tapEndHz);
+    scheduleSoftBreeze(ctx, master, now, profile);
 
     for (const note of profile.notes) {
-      scheduleBouncyNote(ctx, master, now, note);
+      scheduleSoothingTone(ctx, master, now, note);
     }
 
     return true;
