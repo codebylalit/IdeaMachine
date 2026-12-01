@@ -134,7 +134,7 @@ export function Navbar({
             <span className="hidden sm:inline">Settings</span>
           </motion.button>
 
-          <motion.button
+          {/* <motion.button
             type="button"
             whileHover={TACTILE_HOVER}
             whileTap={TACTILE_TAP}
@@ -151,7 +151,7 @@ export function Navbar({
               className={`h-2 w-2 rounded-full border border-ink ${hasAiConnected ? "bg-sage-green" : "bg-soft-pink"
                 }`}
             />
-          </motion.button>
+          </motion.button> */}
         </div>
       </nav>
     </header>

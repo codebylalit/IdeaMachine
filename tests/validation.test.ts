@@ -4,6 +4,7 @@ import {
   DEFAULT_CLIENT_MODEL,
   normalizeModelSelection,
 } from "../src/lib/client-key.ts";
+import { playThemeSwitchSound } from "../src/lib/theme-sound.ts";
 import {
   buildDownloadFilename,
   formatYouTubeExport,
@@ -226,4 +227,9 @@ test("normalizeModelSelection migrates retired models to default active model", 
   assert.equal(normalizeModelSelection("gemini-2.0-flash"), DEFAULT_CLIENT_MODEL);
   assert.equal(normalizeModelSelection(""), DEFAULT_CLIENT_MODEL);
   assert.equal(normalizeModelSelection("gemini-3.8-flash"), "gemini-3.8-flash");
+});
+
+test("playThemeSwitchSound no-ops safely when Web Audio is unavailable", () => {
+  assert.equal(playThemeSwitchSound("dark"), false);
+  assert.equal(playThemeSwitchSound("light"), false);
 });

@@ -19,17 +19,17 @@
 
 html.dark {
   color-scheme: dark;
-  --cream: #181615;
-  --paper: #24211F;
-  --pastel-blue: #223B40;
-  --soft-pink: #442834;
-  --butter-yellow: #4C3E18;
-  --sage-green: #2A3B24;
-  --ink: #F4EFE6;
-  --on-ink: #181615;
-  --border-ink: rgba(244, 239, 230, 0.75);
-  --shadow-ink: #0A0908;
-  --footer-bg: #110F0E;
+  --cream: #161413;
+  --paper: #211E1C;
+  --pastel-blue: #1F3439;
+  --soft-pink: #3C252F;
+  --butter-yellow: #42361A;
+  --sage-green: #263421;
+  --ink: #ECE6DA;
+  --on-ink: #161413;
+  --border-ink: rgba(236, 230, 218, 0.14);
+  --shadow-ink: rgba(6, 5, 5, 0.55);
+  --footer-bg: #100E0D;
   --danger: #FCA5A5;
 }
 
@@ -112,31 +112,75 @@ html.dark .bg-white {
 }
 
 html.dark .bg-white\/95 {
-  background-color: rgba(36, 33, 31, 0.95);
+  background-color: rgba(33, 30, 28, 0.95);
 }
 
 html.dark .bg-white\/90 {
-  background-color: rgba(36, 33, 31, 0.9);
+  background-color: rgba(33, 30, 28, 0.9);
 }
 
 html.dark .bg-white\/80 {
-  background-color: rgba(36, 33, 31, 0.8);
+  background-color: rgba(33, 30, 28, 0.8);
 }
 
 html.dark .bg-white\/75 {
-  background-color: rgba(36, 33, 31, 0.75);
+  background-color: rgba(33, 30, 28, 0.75);
 }
 
 html.dark .bg-white\/70 {
-  background-color: rgba(36, 33, 31, 0.7);
+  background-color: rgba(33, 30, 28, 0.7);
 }
 
 html.dark .bg-white\/60 {
-  background-color: rgba(36, 33, 31, 0.6);
+  background-color: rgba(33, 30, 28, 0.6);
 }
 
 html.dark .hover\:bg-white:hover {
-  background-color: var(--paper);
+  background-color: #2A2623;
+}
+
+/* Soften dark-mode borders and chunky offset shadows for calm visual depth */
+html.dark .border-ink {
+  border-color: rgba(236, 230, 218, 0.14);
+}
+
+html.dark .border-ink\/80,
+html.dark .border-ink\/75 {
+  border-color: rgba(236, 230, 218, 0.13);
+}
+
+html.dark .border-ink\/60,
+html.dark .border-ink\/50,
+html.dark .border-ink\/40 {
+  border-color: rgba(236, 230, 218, 0.11);
+}
+
+html.dark .border-ink\/30,
+html.dark .border-ink\/20,
+html.dark .border-ink\/15,
+html.dark .border-ink\/10 {
+  border-color: rgba(236, 230, 218, 0.08);
+}
+
+html.dark .hover\:border-ink:hover,
+html.dark .focus\:border-ink:focus {
+  border-color: rgba(236, 230, 218, 0.28);
+}
+
+html.dark .divide-ink\/15 > :not(:last-child) {
+  border-color: rgba(236, 230, 218, 0.08);
+}
+
+html.dark .shadow-\[2px_2px_0px_\#252321\] {
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(236, 230, 218, 0.06);
+}
+
+html.dark .shadow-\[3px_3px_0px_\#252321\] {
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(236, 230, 218, 0.07);
 }
 
 .text-danger {
@@ -149,7 +193,7 @@ select option {
 }
 
 html.dark .sticker-svg {
-  filter: drop-shadow(0 0 1.2px rgba(244, 239, 230, 0.85));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 
 /* Subtle editorial paper grain */
@@ -163,8 +207,8 @@ html.dark .sticker-svg {
 
 html.dark .paper-grain {
   background-image:
-    radial-gradient(rgba(244, 239, 230, 0.05) 1px, transparent 0),
-    radial-gradient(rgba(244, 239, 230, 0.03) 1px, transparent 0);
+    radial-gradient(rgba(236, 230, 218, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(236, 230, 218, 0.02) 1px, transparent 0);
 }
 
 /* Editorial graph-paper grid background */
@@ -178,8 +222,8 @@ html.dark .paper-grain {
 
 html.dark .editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(244, 239, 230, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 239, 230, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(236, 230, 218, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 230, 218, 0.03) 1px, transparent 1px);
 }
 
 /* Zine / Sticker offset shadows */
@@ -218,6 +262,43 @@ html.dark .editorial-grid {
   box-shadow: 2px 2px 0px rgba(37, 35, 33, 0.45);
 }
 
+html.dark .zine-card {
+  border-color: rgba(236, 230, 218, 0.12);
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.52),
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(236, 230, 218, 0.06);
+}
+
+html.dark .zine-card-sm {
+  border-color: rgba(236, 230, 218, 0.12);
+  box-shadow:
+    0 8px 20px -4px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(236, 230, 218, 0.05);
+}
+
+html.dark .zine-btn {
+  border-color: rgba(236, 230, 218, 0.16);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(236, 230, 218, 0.08);
+}
+
+html.dark .zine-btn:hover:not(:disabled) {
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(236, 230, 218, 0.12);
+}
+
+html.dark .zine-btn:active:not(:disabled) {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+
+html.dark .zine-btn:disabled {
+  box-shadow: none;
+}
+
 .tactile-pill {
   transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -248,6 +329,11 @@ html.dark .editorial-grid {
 :focus-visible {
   outline: 2.5px solid var(--ink);
   outline-offset: 3px;
+}
+
+html.dark :focus-visible {
+  outline: 2px solid rgba(236, 230, 218, 0.55);
+  outline-offset: 2px;
 }
 
 /* Smooth infinite marquee */

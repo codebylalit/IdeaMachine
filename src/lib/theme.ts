@@ -1,4 +1,5 @@
 import { flushSync } from "react-dom";
+import { playThemeSwitchSound } from "./theme-sound.ts";
 
 export type ThemeMode = "light" | "dark";
 
@@ -75,6 +76,7 @@ let fadeTimer: number | null = null;
 
 export function toggleThemeMode(origin?: ThemeTransitionOrigin): ThemeMode {
   const next: ThemeMode = getThemeSnapshot() === "dark" ? "light" : "dark";
+  playThemeSwitchSound(next);
 
   if (typeof document !== "undefined") {
     const root = document.documentElement;
