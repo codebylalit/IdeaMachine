@@ -236,7 +236,7 @@ function scheduleSoothingTone(
 
 /**
  * Plays a soothing, low-fatigue felt chord bloom and soft paper breeze
- * synchronized with Idea Machine's chalk-wipe theme transition.
+ * synchronized with HookCraft's chalk-wipe theme transition.
  */
 export function playThemeSwitchSound(targetMode: ThemeSoundMode): boolean {
   try {

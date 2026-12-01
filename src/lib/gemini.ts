@@ -196,7 +196,7 @@ function mapUnknownGeminiError(error: unknown): GeminiServiceError {
   const reason = (parsed.reason ?? "").toUpperCase();
   const combinedText = `${rawMessage} ${parsed.message ?? ""} ${errObj?.cause?.message ?? ""}`.toLowerCase();
 
-  console.error("[IdeaMachine] Gemini error:", {
+  console.error("[HookCraft] Gemini error:", {
     name: errObj?.name,
     status,
     upstreamStatus,

@@ -46,8 +46,8 @@ export function buildDownloadFilename(
     .slice(0, 48);
 
   return slug
-    ? `idea-machine-${slug}.txt`
-    : `idea-machine-${contentType}-metadata.txt`;
+    ? `hookcraft-${slug}.txt`
+    : `hookcraft-${contentType}-metadata.txt`;
 }
 
 /**

@@ -241,9 +241,9 @@ export function StudioSettingsModal({
                     id="studio-settings-title"
                     className="mt-0.5 text-2xl font-extrabold tracking-tight text-ink"
                   >
-                    Tune your{" "}
+                    Customize{" "}
                     <span className="font-serif italic font-semibold">
-                      idea machine.
+                      HookCraft.
                     </span>
                   </h2>
                 </div>

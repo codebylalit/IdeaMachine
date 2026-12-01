@@ -37,7 +37,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Idea Machine — AI Creative Studio for YouTube Metadata",
+  title: "HookCraft — AI Creative Studio for YouTube Metadata",
   description:
     "Turn your next song or film into scroll-stopping YouTube titles, descriptions, and hashtags. Built for musicians, filmmakers, and creative teams.",
   keywords: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "AI creative studio",
     "music YouTube titles",
     "short film YouTube description",
-    "Idea Machine",
+    "HookCraft",
   ],
 };
 

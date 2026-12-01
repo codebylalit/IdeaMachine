@@ -46,7 +46,7 @@ export function buildDownloadFilename(title: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
 
-  return `${slug || "idea-machine-metadata"}.txt`;
+  return `${slug || "hookcraft-metadata"}.txt`;
 }
 
 export async function copyToClipboard(text: string): Promise<boolean> {

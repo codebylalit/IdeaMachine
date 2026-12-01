@@ -19,16 +19,16 @@ interface NavbarProps {
 export function IdeaMachineLogo({ light = false }: { light?: boolean }) {
   return (
     <span
-      className={`inline-flex items-baseline gap-0.5 text-xl sm:text-2xl tracking-tight select-none ${light ? "text-white" : "text-ink"
+      className={`inline-flex items-baseline text-xl sm:text-2xl tracking-tight select-none ${light ? "text-white" : "text-ink"
         }`}
     >
-      <span className="font-extrabold">idea</span>
+      <span className="font-extrabold">hook</span>
       <span
-        className="mx-1 inline-flex items-center justify-center rounded-md border-[1.5px] border-[#252321] bg-[#FFF0A6] px-1.5 py-0.5 font-pixel text-sm sm:text-base text-[#252321] shadow-[2px_2px_0px_#252321]"
+        className="ml-1.5 mr-[3px] inline-flex h-6 sm:h-[27px] items-center justify-center rounded-md border-[1.5px] border-[#252321] bg-[#FFF0A6] px-1.5 pb-[2px] font-mono text-lg sm:text-[21px] font-bold leading-none text-[#252321] shadow-[2px_2px_0px_#252321] -rotate-2"
       >
-        m
+        c
       </span>
-      <span className="font-serif italic font-semibold">achine</span>
+      <span className="font-serif italic font-semibold">raft</span>
       <span className="font-extrabold text-[#F5CFDB] drop-shadow-[1px_1px_0px_#252321]">
         .
       </span>
@@ -54,7 +54,7 @@ export function Navbar({
         <a
           href="#"
           className="inline-flex items-center rounded-md py-1 focus-visible:outline-offset-4"
-          aria-label="Idea Machine home"
+          aria-label="HookCraft home"
         >
           <IdeaMachineLogo />
         </a>

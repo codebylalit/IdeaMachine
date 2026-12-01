@@ -62,8 +62,8 @@ export function GeneratedResults({
           id="results-heading"
           className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink"
         >
-          Fresh out of the{" "}
-          <span className="font-serif italic font-semibold">idea machine.</span>
+          Fresh out of{" "}
+          <span className="font-serif italic font-semibold">HookCraft.</span>
         </h2>
         <p className="mt-2.5 text-base sm:text-lg text-ink/75 font-medium">
           Your next upload just got a little easier.

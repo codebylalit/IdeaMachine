@@ -9,7 +9,7 @@ export default function Loading() {
           <GoldenStar className="h-9 w-9 animate-spin" />
         </div>
         <p className="font-serif italic text-xl font-bold text-ink">
-          Warming up the idea machine...
+          Warming up HookCraft...
         </p>
         <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-ink/70">
           Loading creative studio

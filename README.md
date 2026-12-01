@@ -1,6 +1,6 @@
-# Idea Machine
+# HookCraft
 
-**Idea Machine** is an AI creative studio tool built for musicians, filmmakers, and creative teams to turn a simple song or film concept into YouTube-ready titles, descriptions, and hashtags in seconds.
+**HookCraft** is an AI creative studio tool built for musicians, filmmakers, and creative teams to turn a simple song or film concept into YouTube-ready titles, descriptions, and hashtags in seconds.
 ---
 
 ## Features
