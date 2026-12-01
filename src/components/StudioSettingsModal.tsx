@@ -256,51 +256,83 @@ export function StudioSettingsModal({
                 </button>
               </div>
 
-              {/* Tab Switcher */}
+              {/* Liquid Sliding Pill Tab Switcher */}
               <div
                 role="tablist"
                 aria-label="Settings sections"
-                className="mt-4 inline-flex rounded-full border-[1.5px] border-ink bg-white p-1"
+                className="relative mt-4 grid w-full max-w-[340px] grid-cols-2 rounded-full border-[1.5px] border-ink bg-white p-1"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === "output"}
-                  onClick={() => setActiveTab("output")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                    activeTab === "output"
-                      ? "bg-soft-pink text-ink border border-ink"
-                      : "text-ink/75 hover:text-ink"
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  <span>Output &amp; Quantity</span>
-                </button>
+                <motion.div
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{
+                    x: activeTab === "output" ? "0%" : "100%",
+                    backgroundColor:
+                      activeTab === "output" ? "#F5CFDB" : "#D5EDF0",
+                  }}
+                  transition={{
+                    x: {
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 24,
+                      mass: 0.9,
+                    },
+                    backgroundColor: { duration: 0.28, ease: "easeInOut" },
+                  }}
+                  className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full border border-ink shadow-[1.5px_1.5px_0px_#252321]"
+                />
 
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === "ai"}
-                  onClick={() => setActiveTab("ai")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                    activeTab === "ai"
-                      ? "bg-pastel-blue text-ink border border-ink"
-                      : "text-ink/75 hover:text-ink"
-                  }`}
-                >
-                  <KeyRound className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  <span>AI Key &amp; Model</span>
-                </button>
+                {(
+                  [
+                    {
+                      id: "output" as const,
+                      label: "Output & Qty",
+                      icon: Sparkles,
+                    },
+                    {
+                      id: "ai" as const,
+                      label: "AI Key & Model",
+                      icon: KeyRound,
+                    },
+                  ] as const
+                ).map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                        isActive ? "text-ink" : "text-ink/70 hover:text-ink"
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Scrollable Body */}
+            {/* Anchored Scrollable Body (keeps modal shell steady when switching tabs) */}
             <form
               onSubmit={handleSaveAll}
-              className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5"
+              className="flex flex-1 flex-col overflow-hidden"
             >
-              {activeTab === "output" ? (
-                <>
+              <div className="h-[430px] sm:h-[460px] overflow-y-auto p-5 sm:p-6">
+                <AnimatePresence mode="wait" initial={false}>
+                  {activeTab === "output" ? (
+                    <motion.div
+                      key="tab-output"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.14 }}
+                      className="space-y-5"
+                    >
                   {/* Number of Titles */}
                   <div className="rounded-xl border-[1.5px] border-ink bg-soft-pink/45 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -644,9 +676,16 @@ export function StudioSettingsModal({
                       />
                     </label>
                   </div>
-                </>
-              ) : (
-                <>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="tab-ai"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.14 }}
+                      className="space-y-5"
+                    >
                   {serverConfigured && !currentApiConfig && (
                     <div className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-ink bg-sage-green/70 p-3.5 text-xs sm:text-sm text-ink">
                       <CheckCircle2
@@ -754,11 +793,13 @@ export function StudioSettingsModal({
                     <Eye className="h-3.5 w-3.5" strokeWidth={2.2} />
                     <span>Skip setup — preview sample output instead</span>
                   </button>
-                </>
-              )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
 
               {/* Footer Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t-[1.5px] border-ink/15 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t-[1.5px] border-ink/15 bg-cream px-5 py-4 sm:px-6">
                 <div className="flex flex-wrap items-center gap-2">
                   {activeTab === "output" ? (
                     <button

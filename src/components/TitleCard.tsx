@@ -70,11 +70,10 @@ export function TitleCard({
                 className="flex min-w-0 flex-1 items-start gap-3 text-left cursor-pointer"
               >
                 <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-ink font-mono text-xs font-bold transition-colors ${
-                    isSelected
-                      ? "bg-ink text-white"
-                      : "bg-cream text-ink/80"
-                  }`}
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-ink font-mono text-xs font-bold transition-colors ${isSelected
+                    ? "bg-ink text-white"
+                    : "bg-cream text-ink/80"
+                    }`}
                 >
                   {index + 1}
                 </span>
@@ -114,7 +113,7 @@ export function TitleCard({
             </div>
           );
         })}
-      </div>
-    </div>
+      </div >
+    </div >
   );
 }
