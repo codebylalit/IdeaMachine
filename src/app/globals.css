@@ -69,25 +69,41 @@ body {
 .zine-btn {
   border: 1.5px solid var(--ink);
   box-shadow: 3px 3px 0px var(--ink);
-  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 140ms ease;
 }
 
 .zine-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px var(--ink);
+  transform: translate(-1.5px, -1.5px) scale(1.015);
+  box-shadow: 4.5px 4.5px 0px var(--ink);
 }
 
 .zine-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
+  transform: translate(2.5px, 2.5px) scale(0.965);
   box-shadow: 1px 1px 0px var(--ink);
+  transition-duration: 75ms;
 }
 
 .zine-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
   box-shadow: 2px 2px 0px rgba(37, 35, 33, 0.45);
+}
+
+.tactile-pill {
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 140ms ease;
+}
+
+.tactile-pill:hover:not(:disabled) {
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.tactile-pill:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.95);
+  transition-duration: 75ms;
 }
 
 /* Outlined display bubble letter effect inspired by editorial collage */

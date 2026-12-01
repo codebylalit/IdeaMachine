@@ -102,7 +102,7 @@ export function HistoryDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close generation history"
-                className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-ink hover:bg-soft-pink transition-colors cursor-pointer"
+                className="tactile-pill flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-ink hover:bg-soft-pink cursor-pointer"
               >
                 <X className="h-4 w-4" strokeWidth={2.5} />
               </button>
@@ -157,7 +157,7 @@ export function HistoryDrawer({
                           <button
                             type="button"
                             onClick={() => onSelectEntry(entry)}
-                            className="inline-flex items-center gap-1 rounded-full border border-ink bg-butter-yellow px-3 py-1 text-xs font-bold text-ink hover:bg-sage-green transition-colors cursor-pointer"
+                            className="tactile-pill inline-flex items-center gap-1 rounded-full border border-ink bg-butter-yellow px-3 py-1 text-xs font-bold text-ink hover:bg-sage-green cursor-pointer"
                           >
                             <span>Reopen</span>
                             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -167,7 +167,7 @@ export function HistoryDrawer({
                             type="button"
                             onClick={() => onDeleteEntry(entry.id)}
                             aria-label={`Delete history item: ${firstTitle}`}
-                            className="inline-flex items-center gap-1 rounded-full border border-ink/30 px-2.5 py-1 text-xs font-semibold text-ink/70 hover:border-ink hover:bg-soft-pink hover:text-ink transition-colors cursor-pointer"
+                            className="tactile-pill inline-flex items-center gap-1 rounded-full border border-ink/30 px-2.5 py-1 text-xs font-semibold text-ink/70 hover:border-ink hover:bg-soft-pink hover:text-ink cursor-pointer"
                           >
                             <Trash2 className="h-3 w-3" strokeWidth={2.2} />
                             <span>Delete</span>
@@ -189,7 +189,7 @@ export function HistoryDrawer({
                 <button
                   type="button"
                   onClick={onClearHistory}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink bg-soft-pink/70 px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-soft-pink transition-colors cursor-pointer"
+                  className="tactile-pill inline-flex items-center gap-1.5 rounded-full border border-ink bg-soft-pink/70 px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-soft-pink cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" strokeWidth={2.2} />
                   <span>Clear history</span>

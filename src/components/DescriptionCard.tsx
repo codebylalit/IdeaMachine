@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
+import { TACTILE_HOVER, TACTILE_TAP } from "@/lib/motion";
 
 interface DescriptionCardProps {
   description: string;
@@ -36,8 +38,10 @@ export function DescriptionCard({
           </h3>
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileHover={TACTILE_HOVER}
+          whileTap={TACTILE_TAP}
           onClick={handleCopy}
           className="inline-flex items-center gap-1.5 rounded-full border border-ink/80 bg-white px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-butter-yellow transition-colors cursor-pointer"
         >
@@ -52,7 +56,7 @@ export function DescriptionCard({
               <span>Copy</span>
             </>
           )}
-        </button>
+        </motion.button>
       </div>
 
       <label htmlFor="generated-description" className="sr-only">

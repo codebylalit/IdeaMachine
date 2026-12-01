@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clapperboard, Eye, Music2 } from "lucide-react";
 import { EXAMPLE_PROMPTS } from "@/lib/constants";
+import { TACTILE_HOVER, TACTILE_TAP } from "@/lib/motion";
 import type { ExamplePrompt } from "@/types/idea";
 
 interface ExamplePromptsProps {
@@ -70,26 +71,30 @@ export function ExamplePrompts({
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <button
+                  <motion.button
                     type="button"
                     disabled={disabled}
+                    whileHover={disabled ? undefined : TACTILE_HOVER}
+                    whileTap={disabled ? undefined : TACTILE_TAP}
                     onClick={() => onSelectExample(example)}
                     className="inline-flex items-center gap-1 rounded-full border border-ink bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-butter-yellow transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <span>Use this idea</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  </button>
+                  </motion.button>
 
-                  <button
+                  <motion.button
                     type="button"
                     disabled={disabled}
+                    whileHover={disabled ? undefined : TACTILE_HOVER}
+                    whileTap={disabled ? undefined : TACTILE_TAP}
                     onClick={() => onPreviewDemo(example)}
                     aria-label={`Preview sample output for ${example.title}`}
                     className="inline-flex items-center gap-1 rounded-full border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-white hover:bg-ink/85 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Eye className="h-3.5 w-3.5" strokeWidth={2.2} />
                     <span>Preview demo</span>
-                  </button>
+                  </motion.button>
                 </div>
               </motion.article>
             );

@@ -7,7 +7,12 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import {
   clearClientApiConfig,
   getClientApiSnapshot,
@@ -16,12 +21,7 @@ import {
   subscribeClientApiConfig,
   type ClientApiConfig,
 } from "@/lib/client-key";
-import {
-  DEFAULT_CONTENT_TYPE,
-  DEFAULT_LANGUAGE,
-  DEFAULT_TONE,
-  EXAMPLE_PROMPTS,
-} from "@/lib/constants";
+import { DEFAULT_LANGUAGE, EXAMPLE_PROMPTS } from "@/lib/constants";
 import {
   buildDownloadFilename,
   copyToClipboard,
@@ -32,6 +32,13 @@ import {
   getDemoOutputByExampleId,
   getDemoOutputForContentType,
 } from "@/lib/mock-examples";
+import {
+  clearSessionDraft,
+  getDraftSnapshot,
+  getServerDraftSnapshot,
+  subscribeSessionDraft,
+  updateSessionDraft,
+} from "@/lib/session-draft";
 import {
   getServerSettingsSnapshot,
   getSettingsSnapshot,
@@ -76,29 +83,11 @@ import {
 import { Toast, type ToastMessage } from "@/components/Toast";
 
 export function IdeaMachineStudio() {
-  const [idea, setIdea] = useState("");
-  const [contentType, setContentType] =
-    useState<ContentType>(DEFAULT_CONTENT_TYPE);
-  const [tone, setTone] = useState<CreativeTone>(DEFAULT_TONE);
-  const [language, setLanguage] = useState<LanguageOption>(DEFAULT_LANGUAGE);
-
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [error, setError] = useState<{
-    message: string;
-    retryable: boolean;
-    code?: ApiErrorCode;
-  } | null>(null);
-
-  const [results, setResults] = useState<GeneratedMetadata | null>(null);
-  const [studioView, setStudioView] = useState<"form" | "results">("form");
-  const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
-  const [selectedTitleIndex, setSelectedTitleIndex] = useState(0);
-  const [editedDescription, setEditedDescription] = useState("");
-  const [activeHashtags, setActiveHashtags] = useState<string[]>([]);
-  const [copiedAll, setCopiedAll] = useState(false);
-
-  const prefersReducedMotion = useReducedMotion();
-
+  const draft = useSyncExternalStore(
+    subscribeSessionDraft,
+    getDraftSnapshot,
+    getServerDraftSnapshot
+  );
   const history = useSyncExternalStore(
     subscribeHistory,
     getHistorySnapshot,
@@ -115,6 +104,15 @@ export function IdeaMachineStudio() {
     getServerSettingsSnapshot
   );
 
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
+  const [copiedAll, setCopiedAll] = useState(false);
+  const [error, setError] = useState<{
+    message: string;
+    retryable: boolean;
+    code?: ApiErrorCode;
+  } | null>(null);
+
   const [serverConfigured, setServerConfigured] = useState(false);
   const [statusChecked, setStatusChecked] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -122,9 +120,12 @@ export function IdeaMachineStudio() {
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
+  const prefersReducedMotion = useReducedMotion();
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const cancelledByUserRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -144,11 +145,22 @@ export function IdeaMachineStudio() {
 
     return () => {
       active = false;
+      abortControllerRef.current?.abort();
       if (toastTimerRef.current) {
         window.clearTimeout(toastTimerRef.current);
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!isGenerating) return;
+    function handleBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isGenerating]);
 
   const hasAiConnected = Boolean(serverConfigured || clientApiConfig?.apiKey);
 
@@ -176,27 +188,49 @@ export function IdeaMachineStudio() {
     });
   }, []);
 
-  const applyGeneratedOutput = useCallback((output: GeneratedMetadata) => {
-    setResults(output);
-    setSelectedTitleIndex(0);
-    setEditedDescription(output.description);
-    setActiveHashtags([...output.hashtags]);
-    setCopiedAll(false);
-  }, []);
-
   const openSettingsModal = useCallback((tab: SettingsTab) => {
     setSettingsTab(tab);
     setIsSettingsOpen(true);
   }, []);
 
+  const applyGeneratedOutput = useCallback(
+    (
+      output: GeneratedMetadata,
+      extra?: Partial<{
+        idea: string;
+        contentType: ContentType;
+        tone: CreativeTone;
+        language: LanguageOption;
+      }>
+    ) => {
+      setCopiedAll(false);
+      updateSessionDraft((prev) => ({
+        ...prev,
+        ...extra,
+        results: output,
+        studioView: "results",
+        selectedTitleIndex: 0,
+        editedDescription: output.description,
+        activeHashtags: [...output.hashtags],
+      }));
+    },
+    []
+  );
+
+  const handleCancelGeneration = useCallback(() => {
+    if (!isGenerating) return;
+    cancelledByUserRef.current = true;
+    abortControllerRef.current?.abort();
+  }, [isGenerating]);
+
   const handleGenerate = useCallback(async () => {
     if (isGenerating) return;
 
     const validation = validateGenerateInput({
-      idea,
-      contentType,
-      tone,
-      language,
+      idea: draft.idea,
+      contentType: draft.contentType,
+      tone: draft.tone,
+      language: draft.language,
       titleCount: studioSettings.titleCount,
       hashtagCount: studioSettings.hashtagCount,
       descriptionStyle: studioSettings.descriptionStyle,
@@ -221,8 +255,10 @@ export function IdeaMachineStudio() {
     setError(null);
     setSwipeDirection(1);
     setIsGenerating(true);
+    cancelledByUserRef.current = false;
 
     const controller = new AbortController();
+    abortControllerRef.current = controller;
     const timeoutId = window.setTimeout(() => controller.abort(), 30_000);
 
     try {
@@ -246,7 +282,7 @@ export function IdeaMachineStudio() {
       if (!response.ok) {
         const apiError = data as ApiErrorResponse | null;
         setSwipeDirection(-1);
-        setStudioView("form");
+        updateSessionDraft((prev) => ({ ...prev, studioView: "form" }));
         setError({
           message:
             apiError?.error ||
@@ -258,9 +294,8 @@ export function IdeaMachineStudio() {
       }
 
       const metadata = data as GeneratedMetadata;
-      applyGeneratedOutput(metadata);
       setSwipeDirection(1);
-      setStudioView("results");
+      applyGeneratedOutput(metadata);
       if (studioSettings.saveToHistory) {
         addHistoryEntry(history, validation.data, metadata);
       }
@@ -273,43 +308,54 @@ export function IdeaMachineStudio() {
     } catch (err) {
       const isAbort = err instanceof Error && err.name === "AbortError";
       setSwipeDirection(-1);
-      setStudioView("form");
-      setError({
-        message: isAbort
-          ? "Studio AI took a bit too long to respond. Give it another try, or preview a sample demo."
-          : "Couldn't reach the studio server right now. Check your connection, or preview a sample demo.",
-        retryable: true,
-        code: isAbort ? "TIMEOUT" : "GENERATION_FAILED",
-      });
+      updateSessionDraft((prev) => ({ ...prev, studioView: "form" }));
+
+      if (isAbort && cancelledByUserRef.current) {
+        showToast("Generation cancelled — tweak your idea anytime.", "success");
+      } else {
+        setError({
+          message: isAbort
+            ? "Studio AI took a bit too long to respond. Give it another try, or preview a sample demo."
+            : "Couldn't reach the studio server right now. Check your connection, or preview a sample demo.",
+          retryable: true,
+          code: isAbort ? "TIMEOUT" : "GENERATION_FAILED",
+        });
+      }
     } finally {
       window.clearTimeout(timeoutId);
+      abortControllerRef.current = null;
+      cancelledByUserRef.current = false;
       setIsGenerating(false);
     }
   }, [
     applyGeneratedOutput,
     clientApiConfig,
-    contentType,
+    draft.contentType,
+    draft.idea,
+    draft.language,
+    draft.tone,
     history,
-    idea,
     isGenerating,
-    language,
     openSettingsModal,
     scrollToElement,
     serverConfigured,
+    showToast,
     statusChecked,
     studioSettings,
-    tone,
   ]);
 
   const handleSelectExample = useCallback(
     (example: ExamplePrompt) => {
       if (isGenerating) return;
-      setContentType(example.contentType);
-      setTone(example.tone);
-      setIdea(`${example.title} — ${example.description}`);
       setError(null);
       setSwipeDirection(-1);
-      setStudioView("form");
+      updateSessionDraft((prev) => ({
+        ...prev,
+        contentType: example.contentType,
+        tone: example.tone,
+        idea: `${example.title} — ${example.description}`,
+        studioView: "form",
+      }));
       scrollToElement(stageRef.current);
       window.setTimeout(() => {
         textareaRef.current?.focus();
@@ -335,14 +381,14 @@ export function IdeaMachineStudio() {
         includeCta: studioSettings.includeCta,
       };
 
-      setContentType(example.contentType);
-      setTone(example.tone);
-      setLanguage(DEFAULT_LANGUAGE);
-      setIdea(requestSnapshot.idea);
       setError(null);
-      applyGeneratedOutput(demo.metadata);
       setSwipeDirection(1);
-      setStudioView("results");
+      applyGeneratedOutput(demo.metadata, {
+        idea: requestSnapshot.idea,
+        contentType: example.contentType,
+        tone: example.tone,
+        language: DEFAULT_LANGUAGE,
+      });
       if (studioSettings.saveToHistory) {
         addHistoryEntry(history, requestSnapshot, demo.metadata);
       }
@@ -365,7 +411,7 @@ export function IdeaMachineStudio() {
   );
 
   const handleTryDemoFromError = useCallback(() => {
-    const demo = getDemoOutputForContentType(contentType, studioSettings);
+    const demo = getDemoOutputForContentType(draft.contentType, studioSettings);
     const matchingExample =
       EXAMPLE_PROMPTS.find((item) => item.id === demo.exampleId) ??
       EXAMPLE_PROMPTS[0];
@@ -373,7 +419,7 @@ export function IdeaMachineStudio() {
     if (matchingExample) {
       handlePreviewDemo(matchingExample);
     }
-  }, [contentType, handlePreviewDemo, studioSettings]);
+  }, [draft.contentType, handlePreviewDemo, studioSettings]);
 
   const handleSaveSettings = useCallback(
     (nextSettings: StudioSettings) => {
@@ -440,12 +486,15 @@ export function IdeaMachineStudio() {
   );
 
   const handleCopyEverything = useCallback(async () => {
-    if (!results) return;
-    const selectedTitle = results.titles[selectedTitleIndex] ?? results.titles[0] ?? "";
+    if (!draft.results) return;
+    const selectedTitle =
+      draft.results.titles[draft.selectedTitleIndex] ??
+      draft.results.titles[0] ??
+      "";
     const formatted = formatYouTubeExport({
       selectedTitle,
-      description: editedDescription,
-      hashtags: activeHashtags,
+      description: draft.editedDescription,
+      hashtags: draft.activeHashtags,
     });
     const ok = await handleCopy(
       formatted,
@@ -455,42 +504,58 @@ export function IdeaMachineStudio() {
       setCopiedAll(true);
       window.setTimeout(() => setCopiedAll(false), 2000);
     }
-  }, [activeHashtags, editedDescription, handleCopy, results, selectedTitleIndex]);
+  }, [
+    draft.activeHashtags,
+    draft.editedDescription,
+    draft.results,
+    draft.selectedTitleIndex,
+    handleCopy,
+  ]);
 
   const handleDownloadTxt = useCallback(() => {
-    if (!results) return;
-    const selectedTitle = results.titles[selectedTitleIndex] ?? results.titles[0] ?? "";
+    if (!draft.results) return;
+    const selectedTitle =
+      draft.results.titles[draft.selectedTitleIndex] ??
+      draft.results.titles[0] ??
+      "";
     const formatted = formatYouTubeExport({
       selectedTitle,
-      description: editedDescription,
-      hashtags: activeHashtags,
+      description: draft.editedDescription,
+      hashtags: draft.activeHashtags,
     });
     downloadTextFile(buildDownloadFilename(selectedTitle), formatted);
     showToast("Downloaded YouTube metadata as TXT.", "success");
-  }, [activeHashtags, editedDescription, results, selectedTitleIndex, showToast]);
+  }, [
+    draft.activeHashtags,
+    draft.editedDescription,
+    draft.results,
+    draft.selectedTitleIndex,
+    showToast,
+  ]);
 
   const handleRemoveHashtag = useCallback((indexToRemove: number) => {
-    setActiveHashtags((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+    updateSessionDraft((prev) => ({
+      ...prev,
+      activeHashtags: prev.activeHashtags.filter(
+        (_, idx) => idx !== indexToRemove
+      ),
+    }));
   }, []);
 
   const handleViewResults = useCallback(() => {
-    if (!results) return;
+    if (!draft.results) return;
     setSwipeDirection(1);
-    setStudioView("results");
+    updateSessionDraft((prev) => ({ ...prev, studioView: "results" }));
     window.requestAnimationFrame(() => {
       scrollToElement(stageRef.current);
     });
-  }, [results, scrollToElement]);
+  }, [draft.results, scrollToElement]);
 
   const handleStartNew = useCallback(() => {
-    setIdea("");
-    setResults(null);
     setError(null);
-    setSelectedTitleIndex(0);
-    setEditedDescription("");
-    setActiveHashtags([]);
+    setCopiedAll(false);
     setSwipeDirection(-1);
-    setStudioView("form");
+    clearSessionDraft();
     scrollToElement(stageRef.current);
     window.setTimeout(() => {
       textareaRef.current?.focus();
@@ -499,14 +564,14 @@ export function IdeaMachineStudio() {
 
   const handleReopenHistoryEntry = useCallback(
     (entry: HistoryEntry) => {
-      setIdea(entry.input.idea);
-      setContentType(entry.input.contentType);
-      setTone(entry.input.tone);
-      setLanguage(entry.input.language);
       setError(null);
-      applyGeneratedOutput(entry.output);
       setSwipeDirection(1);
-      setStudioView("results");
+      applyGeneratedOutput(entry.output, {
+        idea: entry.input.idea,
+        contentType: entry.input.contentType,
+        tone: entry.input.tone,
+        language: entry.input.language,
+      });
       setIsHistoryOpen(false);
       window.requestAnimationFrame(() => {
         scrollToElement(stageRef.current);
@@ -529,161 +594,185 @@ export function IdeaMachineStudio() {
   }, [showToast]);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-cream text-ink">
-      <Navbar
-        historyCount={history.length}
-        hasAiConnected={hasAiConnected}
-        onOpenHistory={() => setIsHistoryOpen(true)}
-        onOpenSettings={() => openSettingsModal("output")}
-        onOpenApiModal={() => openSettingsModal("ai")}
-      />
-
-      <main className="flex-1">
-        <Hero />
-        <Marquee />
-
-        <section
-          ref={stageRef}
-          id="generator"
-          className="relative overflow-x-clip bg-cream py-12 sm:py-16 px-4 sm:px-6 lg:px-8"
-        >
-          <AnimatePresence mode="wait" custom={swipeDirection}>
-            {isGenerating ? (
-              <motion.div
-                key="loading"
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: 40 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -40 }
-                }
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <LoadingState />
-              </motion.div>
-            ) : studioView === "results" && results ? (
-              <motion.div
-                key="results"
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: swipeDirection * 48 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: swipeDirection * -48 }
-                }
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <GeneratedResults
-                  titles={results.titles}
-                  selectedTitleIndex={selectedTitleIndex}
-                  description={editedDescription}
-                  hashtags={activeHashtags}
-                  copiedAll={copiedAll}
-                  isGenerating={isGenerating}
-                  onSelectTitle={setSelectedTitleIndex}
-                  onDescriptionChange={setEditedDescription}
-                  onRemoveHashtag={handleRemoveHashtag}
-                  onCopyTitle={handleCopyTitle}
-                  onCopyDescription={handleCopyDescription}
-                  onCopyAllHashtags={handleCopyAllHashtags}
-                  onCopyEverything={handleCopyEverything}
-                  onDownloadTxt={handleDownloadTxt}
-                  onRegenerate={handleGenerate}
-                  onStartNew={handleStartNew}
-                />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="form"
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: swipeDirection * 48 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: swipeDirection * -48 }
-                }
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <IdeaGenerator
-                  idea={idea}
-                  contentType={contentType}
-                  tone={tone}
-                  language={language}
-                  isGenerating={isGenerating}
-                  hasSavedResults={Boolean(results)}
-                  hasAiConnected={hasAiConnected}
-                  activeModelLabel={clientApiConfig?.model ?? null}
-                  titleCount={studioSettings.titleCount}
-                  hashtagCount={studioSettings.hashtagCount}
-                  error={error}
-                  onIdeaChange={(val) => {
-                    setIdea(val);
-                    if (error) setError(null);
-                  }}
-                  onContentTypeChange={setContentType}
-                  onToneChange={setTone}
-                  onLanguageChange={setLanguage}
-                  onSubmit={handleGenerate}
-                  onRetry={handleGenerate}
-                  onViewResults={handleViewResults}
-                  onTryDemo={handleTryDemoFromError}
-                  onOpenApiModal={() => openSettingsModal("ai")}
-                  onOpenSettings={() => openSettingsModal("output")}
-                  textareaRef={textareaRef}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </section>
-
-        <ExamplePrompts
-          onSelectExample={handleSelectExample}
-          onPreviewDemo={handlePreviewDemo}
-          disabled={isGenerating}
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-[100dvh] flex-col bg-cream text-ink">
+        <Navbar
+          historyCount={history.length}
+          hasAiConnected={hasAiConnected}
+          onOpenHistory={() => setIsHistoryOpen(true)}
+          onOpenSettings={() => openSettingsModal("output")}
+          onOpenApiModal={() => openSettingsModal("ai")}
         />
 
-        <HowItWorks />
-      </main>
+        <main className="flex-1">
+          <Hero />
+          <Marquee />
 
-      <Footer />
+          <section
+            ref={stageRef}
+            id="generator"
+            className="relative overflow-x-clip bg-cream py-12 sm:py-16 px-4 sm:px-6 lg:px-8"
+          >
+            <AnimatePresence mode="wait" custom={swipeDirection}>
+              {isGenerating ? (
+                <motion.div
+                  key="loading"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: 40 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: -40 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <LoadingState onCancel={handleCancelGeneration} />
+                </motion.div>
+              ) : draft.studioView === "results" && draft.results ? (
+                <motion.div
+                  key="results"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: swipeDirection * 48 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: swipeDirection * -48 }
+                  }
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <GeneratedResults
+                    titles={draft.results.titles}
+                    selectedTitleIndex={draft.selectedTitleIndex}
+                    description={draft.editedDescription}
+                    hashtags={draft.activeHashtags}
+                    copiedAll={copiedAll}
+                    isGenerating={isGenerating}
+                    onSelectTitle={(idx) =>
+                      updateSessionDraft((prev) => ({
+                        ...prev,
+                        selectedTitleIndex: idx,
+                      }))
+                    }
+                    onDescriptionChange={(val) =>
+                      updateSessionDraft((prev) => ({
+                        ...prev,
+                        editedDescription: val,
+                      }))
+                    }
+                    onRemoveHashtag={handleRemoveHashtag}
+                    onCopyTitle={handleCopyTitle}
+                    onCopyDescription={handleCopyDescription}
+                    onCopyAllHashtags={handleCopyAllHashtags}
+                    onCopyEverything={handleCopyEverything}
+                    onDownloadTxt={handleDownloadTxt}
+                    onRegenerate={handleGenerate}
+                    onStartNew={handleStartNew}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="form"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: swipeDirection * 48 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: swipeDirection * -48 }
+                  }
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <IdeaGenerator
+                    idea={draft.idea}
+                    contentType={draft.contentType}
+                    tone={draft.tone}
+                    language={draft.language}
+                    isGenerating={isGenerating}
+                    hasSavedResults={Boolean(draft.results)}
+                    hasAiConnected={hasAiConnected}
+                    activeModelLabel={clientApiConfig?.model ?? null}
+                    titleCount={studioSettings.titleCount}
+                    hashtagCount={studioSettings.hashtagCount}
+                    error={error}
+                    onIdeaChange={(val) => {
+                      updateSessionDraft((prev) => ({ ...prev, idea: val }));
+                      if (error) setError(null);
+                    }}
+                    onContentTypeChange={(val) =>
+                      updateSessionDraft((prev) => ({
+                        ...prev,
+                        contentType: val,
+                      }))
+                    }
+                    onToneChange={(val) =>
+                      updateSessionDraft((prev) => ({ ...prev, tone: val }))
+                    }
+                    onLanguageChange={(val) =>
+                      updateSessionDraft((prev) => ({
+                        ...prev,
+                        language: val,
+                      }))
+                    }
+                    onSubmit={handleGenerate}
+                    onRetry={handleGenerate}
+                    onViewResults={handleViewResults}
+                    onTryDemo={handleTryDemoFromError}
+                    onOpenApiModal={() => openSettingsModal("ai")}
+                    onOpenSettings={() => openSettingsModal("output")}
+                    textareaRef={textareaRef}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </section>
 
-      <HistoryDrawer
-        isOpen={isHistoryOpen}
-        entries={history}
-        onClose={() => setIsHistoryOpen(false)}
-        onSelectEntry={handleReopenHistoryEntry}
-        onDeleteEntry={handleDeleteHistoryEntry}
-        onClearHistory={handleClearHistory}
-      />
+          <ExamplePrompts
+            onSelectExample={handleSelectExample}
+            onPreviewDemo={handlePreviewDemo}
+            disabled={isGenerating}
+          />
 
-      <StudioSettingsModal
-        isOpen={isSettingsOpen}
-        initialTab={settingsTab}
-        serverConfigured={serverConfigured}
-        currentSettings={studioSettings}
-        currentApiConfig={clientApiConfig}
-        onClose={() => setIsSettingsOpen(false)}
-        onSaveSettings={handleSaveSettings}
-        onResetSettings={handleResetSettings}
-        onSaveApiConfig={handleSaveApiConfig}
-        onClearApiConfig={handleClearApiConfig}
-        onPreviewDemo={handleTryDemoFromError}
-      />
+          <HowItWorks />
+        </main>
 
-      <Toast toast={toast} />
-    </div>
+        <Footer />
+
+        <HistoryDrawer
+          isOpen={isHistoryOpen}
+          entries={history}
+          onClose={() => setIsHistoryOpen(false)}
+          onSelectEntry={handleReopenHistoryEntry}
+          onDeleteEntry={handleDeleteHistoryEntry}
+          onClearHistory={handleClearHistory}
+        />
+
+        <StudioSettingsModal
+          isOpen={isSettingsOpen}
+          initialTab={settingsTab}
+          serverConfigured={serverConfigured}
+          currentSettings={studioSettings}
+          currentApiConfig={clientApiConfig}
+          onClose={() => setIsSettingsOpen(false)}
+          onSaveSettings={handleSaveSettings}
+          onResetSettings={handleResetSettings}
+          onSaveApiConfig={handleSaveApiConfig}
+          onClearApiConfig={handleClearApiConfig}
+          onPreviewDemo={handleTryDemoFromError}
+        />
+
+        <Toast toast={toast} />
+      </div>
+    </MotionConfig>
   );
 }

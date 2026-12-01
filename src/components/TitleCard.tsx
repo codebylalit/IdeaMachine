@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
+import { TACTILE_HOVER, TACTILE_SUBTLE_TAP, TACTILE_TAP } from "@/lib/motion";
 
 interface TitleCardProps {
   titles: string[];
@@ -45,9 +47,8 @@ export function TitleCard({
       </div>
 
       <div
-        className={`overflow-hidden rounded-xl border-[1.5px] border-ink bg-white divide-y divide-ink/15 ${
-          titles.length > 7 ? "max-h-[540px] overflow-y-auto" : ""
-        }`}
+        className={`overflow-hidden rounded-xl border-[1.5px] border-ink bg-white divide-y divide-ink/15 ${titles.length > 7 ? "max-h-[540px] overflow-y-auto" : ""
+          }`}
         role="radiogroup"
         aria-label="Generated YouTube titles"
       >
@@ -57,19 +58,19 @@ export function TitleCard({
           return (
             <div
               key={`${index}-${title}`}
-              className={`flex items-center justify-between gap-3 px-4 py-3.5 transition-colors ${
-                isSelected ? "bg-butter-yellow/65" : "bg-white hover:bg-cream/60"
-              }`}
+              className={`flex items-center justify-between gap-3 px-4 py-3.5 transition-colors ${isSelected ? "bg-butter-yellow/65" : "bg-white hover:bg-cream/60"
+                }`}
             >
-              <button
+              <motion.button
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
+                whileTap={TACTILE_SUBTLE_TAP}
                 onClick={() => onSelectTitle(index)}
                 className="flex min-w-0 flex-1 items-start gap-3 text-left cursor-pointer"
               >
                 <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-ink font-mono text-xs font-bold ${
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-ink font-mono text-xs font-bold transition-colors ${
                     isSelected
                       ? "bg-ink text-white"
                       : "bg-cream text-ink/80"
@@ -90,25 +91,26 @@ export function TitleCard({
                     )}
                   </span>
                 </span>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={TACTILE_HOVER}
+                whileTap={TACTILE_TAP}
                 onClick={() => handleCopy(title, index)}
                 aria-label={`Copy title ${index + 1}`}
                 title={isCopied ? "Copied" : "Copy title"}
-                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/80 transition-colors cursor-pointer ${
-                  isCopied
-                    ? "bg-sage-green text-ink"
-                    : "bg-cream/80 text-ink hover:bg-butter-yellow"
-                }`}
+                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/80 transition-colors cursor-pointer ${isCopied
+                  ? "bg-sage-green text-ink"
+                  : "bg-cream/80 text-ink hover:bg-butter-yellow"
+                  }`}
               >
                 {isCopied ? (
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                 ) : (
                   <Copy className="h-3.5 w-3.5" strokeWidth={2.2} />
                 )}
-              </button>
+              </motion.button>
             </div>
           );
         })}

@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { History, SlidersHorizontal, Sparkles } from "lucide-react";
+import { TACTILE_HOVER, TACTILE_TAP } from "@/lib/motion";
 
 interface NavbarProps {
   historyCount: number;
@@ -59,10 +61,12 @@ export function Navbar({
             How it works
           </a>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
             onClick={onOpenHistory}
-            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
             aria-label={`Open generation history (${historyCount} saved)`}
           >
             <History className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -72,23 +76,27 @@ export function Navbar({
                 {historyCount}
               </span>
             )}
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
             onClick={onOpenSettings}
             aria-label="Open Studio Settings"
-            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2.2} />
             <span className="hidden sm:inline">Settings</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
             onClick={onOpenApiModal}
             aria-label="Configure Gemini API key and model"
-            className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink transition-transform hover:-translate-y-0.5 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink cursor-pointer ${
               hasAiConnected ? "bg-pastel-blue" : "bg-butter-yellow"
             }`}
           >
@@ -101,7 +109,7 @@ export function Navbar({
                 hasAiConnected ? "bg-sage-green" : "bg-soft-pink"
               }`}
             />
-          </button>
+          </motion.button>
         </div>
       </nav>
     </header>

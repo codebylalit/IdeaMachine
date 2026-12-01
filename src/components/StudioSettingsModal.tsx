@@ -250,7 +250,7 @@ export function StudioSettingsModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close Studio Settings"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-ink hover:bg-soft-pink transition-colors cursor-pointer"
+                  className="tactile-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-ink hover:bg-soft-pink cursor-pointer"
                 >
                   <X className="h-4 w-4" strokeWidth={2.5} />
                 </button>
@@ -405,7 +405,7 @@ export function StudioSettingsModal({
                               MAX_TITLE_COUNT
                             )
                           }
-                          className={`rounded-full border border-ink px-2.5 py-0.5 font-mono text-[11px] font-bold cursor-pointer transition-colors ${
+                          className={`tactile-pill rounded-full border border-ink px-2.5 py-0.5 font-mono text-[11px] font-bold cursor-pointer ${
                             draftSettings.titleCount === preset
                               ? "bg-butter-yellow text-ink"
                               : "bg-white text-ink/75 hover:bg-cream"
@@ -525,7 +525,7 @@ export function StudioSettingsModal({
                               MAX_HASHTAG_COUNT
                             )
                           }
-                          className={`rounded-full border border-ink px-2.5 py-0.5 font-mono text-[11px] font-bold cursor-pointer transition-colors ${
+                          className={`tactile-pill rounded-full border border-ink px-2.5 py-0.5 font-mono text-[11px] font-bold cursor-pointer ${
                             draftSettings.hashtagCount === preset
                               ? "bg-butter-yellow text-ink"
                               : "bg-white text-ink/75 hover:bg-cream"
@@ -764,7 +764,7 @@ export function StudioSettingsModal({
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-2 text-xs font-bold text-ink hover:bg-cream transition-colors cursor-pointer"
+                      className="tactile-pill inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-2 text-xs font-bold text-ink hover:bg-cream cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" strokeWidth={2.2} />
                       <span>Reset defaults</span>
@@ -774,7 +774,7 @@ export function StudioSettingsModal({
                       <button
                         type="button"
                         onClick={onClearApiConfig}
-                        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-soft-pink px-3.5 py-2 text-xs font-bold text-ink hover:bg-white transition-colors cursor-pointer"
+                        className="tactile-pill inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-soft-pink px-3.5 py-2 text-xs font-bold text-ink hover:bg-white cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={2.2} />
                         <span>Remove key</span>

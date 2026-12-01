@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import {
   CheckCheck,
   Copy,
@@ -8,6 +9,7 @@ import {
   PlusCircle,
   RefreshCw,
 } from "lucide-react";
+import { SPRING_GENTLE, TACTILE_HOVER, TACTILE_TAP } from "@/lib/motion";
 import { DescriptionCard } from "@/components/DescriptionCard";
 import { HashtagCard } from "@/components/HashtagCard";
 import { TitleCard } from "@/components/TitleCard";
@@ -70,8 +72,10 @@ export function GeneratedResults({
 
         {/* Global Action Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
-          <button
+          <motion.button
             type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
             onClick={onCopyEverything}
             className="zine-btn inline-flex items-center gap-2 rounded-full bg-butter-yellow px-5 py-2.5 text-sm font-extrabold text-ink cursor-pointer"
           >
@@ -86,49 +90,65 @@ export function GeneratedResults({
                 <span>Copy everything</span>
               </>
             )}
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             disabled={isGenerating}
+            whileHover={isGenerating ? undefined : TACTILE_HOVER}
+            whileTap={isGenerating ? undefined : TACTILE_TAP}
             onClick={onRegenerate}
             className="zine-btn inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink cursor-pointer"
           >
             <RefreshCw className="h-4 w-4" strokeWidth={2.2} />
             <span>Regenerate</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
             onClick={onDownloadTxt}
             className="zine-btn inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink cursor-pointer"
           >
             <Download className="h-4 w-4" strokeWidth={2.2} />
             <span>Download as TXT</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
             onClick={onStartNew}
             className="zine-btn inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-bold text-ink cursor-pointer"
           >
             <PlusCircle className="h-4 w-4" strokeWidth={2.2} />
             <span>Start a new idea</span>
-          </button>
+          </motion.button>
         </div>
 
         {/* Balanced Asymmetric Studio Bento Grid */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...SPRING_GENTLE, delay: 0.04 }}
+            className="lg:col-span-6"
+          >
             <TitleCard
               titles={titles}
               selectedIndex={selectedTitleIndex}
               onSelectTitle={onSelectTitle}
               onCopyTitle={onCopyTitle}
             />
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col gap-5 lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...SPRING_GENTLE, delay: 0.1 }}
+            className="flex flex-col gap-5 lg:col-span-6"
+          >
             <DescriptionCard
               description={description}
               onDescriptionChange={onDescriptionChange}
@@ -140,8 +160,9 @@ export function GeneratedResults({
               onRemoveHashtag={onRemoveHashtag}
               onCopyAllHashtags={onCopyAllHashtags}
             />
-          </div>
+          </motion.div>
         </div>
       </div>
+    </div>
   );
 }

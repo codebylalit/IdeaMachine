@@ -20,6 +20,7 @@ import {
   LANGUAGE_OPTIONS,
   MAX_IDEA_LENGTH,
 } from "@/lib/constants";
+import { TACTILE_HOVER, TACTILE_SUBTLE_TAP, TACTILE_TAP } from "@/lib/motion";
 import type {
   ApiErrorCode,
   ContentType,
@@ -93,14 +94,16 @@ export function IdeaGenerator({
       <div className="mb-8 text-center">
         {hasSavedResults && onViewResults && (
           <div className="mb-4 flex justify-center">
-            <button
+            <motion.button
               type="button"
+              whileHover={TACTILE_HOVER}
+              whileTap={TACTILE_TAP}
               onClick={onViewResults}
               className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-pastel-blue px-4 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-butter-yellow transition-colors cursor-pointer"
             >
               <span>View latest results</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} />
-            </button>
+            </motion.button>
           </div>
         )}
         <h2
@@ -128,8 +131,10 @@ export function IdeaGenerator({
                 Content Type
               </legend>
               {onOpenApiModal && (
-                <button
+                <motion.button
                   type="button"
+                  whileHover={TACTILE_HOVER}
+                  whileTap={TACTILE_TAP}
                   onClick={onOpenApiModal}
                   className={`inline-flex items-center gap-1.5 rounded-full border border-ink px-3 py-1 font-mono text-[11px] font-bold text-ink transition-colors cursor-pointer ${
                     hasAiConnected
@@ -145,7 +150,7 @@ export function IdeaGenerator({
                         : "Studio AI connected"
                       : "Connect Gemini key"}
                   </span>
-                </button>
+                </motion.button>
               )}
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -170,15 +175,17 @@ export function IdeaGenerator({
                 const Icon = option.icon;
                 const isSelected = contentType === option.value;
                 return (
-                  <button
+                  <motion.button
                     key={option.value}
                     type="button"
                     aria-pressed={isSelected}
                     disabled={isGenerating}
+                    whileHover={isGenerating ? undefined : TACTILE_HOVER}
+                    whileTap={isGenerating ? undefined : TACTILE_SUBTLE_TAP}
                     onClick={() => onContentTypeChange(option.value)}
-                    className={`group relative flex items-center gap-3 rounded-xl border-[1.5px] border-ink p-3.5 sm:p-4 text-left transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
+                    className={`group relative flex items-center gap-3 rounded-xl border-[1.5px] border-ink p-3.5 sm:p-4 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
                       isSelected
-                        ? `${option.activeBg} shadow-[3px_3px_0px_#252321] -translate-y-0.5`
+                        ? `${option.activeBg} shadow-[3px_3px_0px_#252321]`
                         : "bg-cream/60 hover:bg-cream"
                     }`}
                   >
@@ -205,7 +212,7 @@ export function IdeaGenerator({
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -253,20 +260,22 @@ export function IdeaGenerator({
                 {CREATIVE_TONES.map((item) => {
                   const isSelected = tone === item;
                   return (
-                    <button
+                    <motion.button
                       key={item}
                       type="button"
                       aria-pressed={isSelected}
                       disabled={isGenerating}
+                      whileHover={isGenerating ? undefined : TACTILE_HOVER}
+                      whileTap={isGenerating ? undefined : TACTILE_TAP}
                       onClick={() => onToneChange(item)}
-                      className={`rounded-full border-[1.5px] border-ink px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
+                      className={`rounded-full border-[1.5px] border-ink px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
                         isSelected
-                          ? "bg-sage-green text-ink shadow-[2px_2px_0px_#252321] -translate-y-0.5"
+                          ? "bg-sage-green text-ink shadow-[2px_2px_0px_#252321]"
                           : "bg-white text-ink/85 hover:bg-cream"
                       }`}
                     >
                       {item}
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -331,7 +340,7 @@ export function IdeaGenerator({
                     <button
                       type="button"
                       onClick={onOpenApiModal}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-butter-yellow transition-colors cursor-pointer"
+                      className="tactile-pill inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-butter-yellow cursor-pointer"
                     >
                       <KeyRound className="h-3.5 w-3.5" strokeWidth={2.2} />
                       <span>
@@ -346,7 +355,7 @@ export function IdeaGenerator({
                     <button
                       type="button"
                       onClick={onRetry}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-butter-yellow transition-colors cursor-pointer"
+                      className="tactile-pill inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-butter-yellow cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" strokeWidth={2.2} />
                       <span>Try again</span>
@@ -357,7 +366,7 @@ export function IdeaGenerator({
                     <button
                       type="button"
                       onClick={onTryDemo}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-ink bg-butter-yellow px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-white transition-colors cursor-pointer"
+                      className="tactile-pill inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-ink bg-butter-yellow px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0px_#252321] hover:bg-white cursor-pointer"
                     >
                       <Eye className="h-3.5 w-3.5" strokeWidth={2.2} />
                       <span>Preview sample output</span>
@@ -376,20 +385,23 @@ export function IdeaGenerator({
                 description &amp; {hashtagCount} hashtags.
               </span>
               {onOpenSettings && (
-                <button
+                <motion.button
                   type="button"
+                  whileHover={TACTILE_HOVER}
+                  whileTap={TACTILE_TAP}
                   onClick={onOpenSettings}
                   className="inline-flex items-center gap-1 rounded-full border border-ink bg-cream px-2.5 py-0.5 font-mono text-[11px] font-bold text-ink hover:bg-butter-yellow transition-colors cursor-pointer"
                 >
                   <SlidersHorizontal className="h-3 w-3" strokeWidth={2.2} />
                   <span>Customize</span>
-                </button>
+                </motion.button>
               )}
             </div>
             <motion.button
               type="submit"
               disabled={isEmpty || isGenerating}
-              whileTap={!isEmpty && !isGenerating ? { scale: 0.98 } : undefined}
+              whileHover={!isEmpty && !isGenerating ? TACTILE_HOVER : undefined}
+              whileTap={!isEmpty && !isGenerating ? TACTILE_TAP : undefined}
               className="zine-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-butter-yellow px-7 py-3.5 text-base font-extrabold text-ink cursor-pointer"
             >
               <span>
