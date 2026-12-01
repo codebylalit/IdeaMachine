@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { IdeaMachineLogo } from "@/components/Navbar";
 import { PixelHand } from "@/components/ScrapbookDecor";
 
-const GITHUB_REPO_URL = "https://github.com/lalit/idea-machine";
+const GITHUB_REPO_URL = "https://github.com/codebylalit/IdeaMachine";
 const TYPING_WORD = "typing.";
 
 const LIVE_DOTS = [
