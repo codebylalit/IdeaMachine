@@ -62,7 +62,7 @@ export function DescriptionCard({
       <label htmlFor="generated-description" className="sr-only">
         Editable YouTube description
       </label>
-      <div className="overflow-hidden rounded-xl border-[1.5px] border-ink bg-white">
+      <div className="studio-input-sheet overflow-hidden rounded-xl border-[1.5px] border-ink bg-white transition-colors">
         <textarea
           id="generated-description"
           rows={7}

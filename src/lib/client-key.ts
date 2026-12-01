@@ -3,12 +3,12 @@ export interface ClientApiConfig {
   model: string;
 }
 
-export const DEFAULT_CLIENT_MODEL = "gemini-3.8-flash";
+export const DEFAULT_CLIENT_MODEL = "gemini-2.5-flash";
 
 export const SUPPORTED_CLIENT_MODELS = [
-  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (Fast & Recommended)" },
-  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite (Ultra Fast)" },
-  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Compatibility)" },
+  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Default & Recommended)" },
+  { id: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash-Lite (Ultra Fast)" },
+  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (Preview)" },
 ] as const;
 
 const RETIRED_MODELS = new Set([

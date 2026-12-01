@@ -224,9 +224,10 @@ test("validateGenerateInput and adaptDemoOutputToSettings support custom quantit
 });
 
 test("normalizeModelSelection migrates retired models to default active model", () => {
+  assert.equal(DEFAULT_CLIENT_MODEL, "gemini-2.5-flash");
   assert.equal(normalizeModelSelection("gemini-2.0-flash"), DEFAULT_CLIENT_MODEL);
   assert.equal(normalizeModelSelection(""), DEFAULT_CLIENT_MODEL);
-  assert.equal(normalizeModelSelection("gemini-3.8-flash"), "gemini-3.8-flash");
+  assert.equal(normalizeModelSelection("gemini-2.5-flash"), "gemini-2.5-flash");
 });
 
 test("playThemeSwitchSound no-ops safely when Web Audio is unavailable", () => {

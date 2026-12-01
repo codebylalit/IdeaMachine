@@ -13,7 +13,7 @@ import type {
   GeneratedMetadata,
 } from "@/types/idea";
 
-const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
 const GEMINI_TIMEOUT_MS = 25_000;
 
 export interface GeminiRuntimeOverrides {

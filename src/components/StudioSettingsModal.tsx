@@ -415,7 +415,7 @@ export function StudioSettingsModal({
                               MAX_TITLE_COUNT
                             )
                           }
-                          className="w-11 rounded-md bg-cream/60 py-0.5 text-center font-mono text-sm font-bold text-ink focus:bg-butter-yellow focus:outline-none"
+                          className="studio-input w-11 rounded-md border border-ink/20 bg-cream/60 py-0.5 text-center font-mono text-sm font-bold text-ink transition-colors focus:bg-butter-yellow focus:outline-none"
                         />
                         <button
                           type="button"
@@ -450,7 +450,7 @@ export function StudioSettingsModal({
                           MAX_TITLE_COUNT
                         )
                       }
-                      className="mt-3 w-full accent-ink cursor-pointer"
+                      className="mt-3 w-full accent-ink cursor-pointer focus:outline-none"
                     />
 
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -533,7 +533,7 @@ export function StudioSettingsModal({
                               MAX_HASHTAG_COUNT
                             )
                           }
-                          className="w-11 rounded-md bg-cream/60 py-0.5 text-center font-mono text-sm font-bold text-ink focus:bg-butter-yellow focus:outline-none"
+                          className="studio-input w-11 rounded-md border border-ink/20 bg-cream/60 py-0.5 text-center font-mono text-sm font-bold text-ink transition-colors focus:bg-butter-yellow focus:outline-none"
                         />
                         <button
                           type="button"
@@ -570,7 +570,7 @@ export function StudioSettingsModal({
                           MAX_HASHTAG_COUNT
                         )
                       }
-                      className="mt-3 w-full accent-ink cursor-pointer"
+                      className="mt-3 w-full accent-ink cursor-pointer focus:outline-none"
                     />
 
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -770,7 +770,7 @@ export function StudioSettingsModal({
                         placeholder="AIza..."
                         autoComplete="off"
                         spellCheck={false}
-                        className="w-full rounded-xl border-[1.5px] border-ink bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-ink placeholder:text-ink/55 focus:outline-none focus:ring-2 focus:ring-ink/20"
+                        className="studio-input-elevated w-full rounded-xl border-[1.5px] border-ink bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-ink placeholder:text-ink/55 transition-colors focus:outline-none"
                       />
                       <button
                         type="button"
@@ -804,7 +804,7 @@ export function StudioSettingsModal({
                       id="gemini-model-select"
                       value={model}
                       onChange={(e) => setModel(e.target.value)}
-                      className="w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer focus:outline-none"
+                      className="studio-input-elevated w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-colors cursor-pointer focus:outline-none"
                     >
                       {SUPPORTED_CLIENT_MODELS.map((item) => (
                         <option key={item.id} value={item.id}>

@@ -246,7 +246,7 @@ export function IdeaGenerator({
               disabled={isGenerating}
               onChange={(e) => onIdeaChange(e.target.value)}
               placeholder={IDEA_PLACEHOLDERS[contentType]}
-              className="w-full resize-y rounded-xl border-[1.5px] border-ink bg-cream/40 px-4 py-3.5 text-base leading-relaxed text-ink placeholder:text-ink/55 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ink/20 disabled:cursor-not-allowed disabled:opacity-70 min-h-[128px]"
+              className="studio-input w-full resize-y rounded-xl border-[1.5px] border-ink bg-cream/40 px-4 py-3.5 text-base leading-relaxed text-ink placeholder:text-ink/55 transition-colors focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 min-h-[128px]"
             />
           </div>
 
@@ -295,7 +295,7 @@ export function IdeaGenerator({
                 value={language}
                 disabled={isGenerating}
                 onChange={(e) => onLanguageChange(e.target.value as LanguageOption)}
-                className="w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                className="studio-input w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-colors cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {LANGUAGE_OPTIONS.map((lang) => (
                   <option key={lang} value={lang}>

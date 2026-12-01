@@ -59,7 +59,7 @@
 
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
-   GEMINI_MODEL=gemini-3.8-flash
+   GEMINI_MODEL=gemini-2.5-flash
    ```
 
 ---
@@ -69,7 +69,7 @@
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | Yes | — | Server-side API key from Google AI Studio. Never exposed to the browser. |
-| `GEMINI_MODEL` | No | `gemini-3.8-flash` | Gemini model supporting structured JSON output (`responseMimeType: "application/json"`). |
+| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model supporting structured JSON output (`responseMimeType: "application/json"`). |
 
 ### Getting a Gemini API Key
 
@@ -105,7 +105,7 @@ npm run build
 2. Import the project in [Vercel](https://vercel.com/new).
 3. In **Project Settings → Environment Variables**, add:
    - `GEMINI_API_KEY`
-   - `GEMINI_MODEL` (e.g., `gemini-3.8-flash`)
+   - `GEMINI_MODEL` (e.g., `gemini-2.5-flash`)
 4. Click **Deploy**.
 
 ---
@@ -152,7 +152,7 @@ src/
 ## AI Tools Used During Development
 
 - **Antigravity AI Coding Assistant**: Used to architect components, TypeScript validation, Gemini structured JSON integration, and responsive Tailwind CSS styling.
-- **Google Gemini (`gemini-3.8-flash`)**: Powers runtime YouTube metadata generation inside the application.
+- **Google Gemini (`gemini-2.5-flash`)**: Powers runtime YouTube metadata generation inside the application.
 
 ---
 

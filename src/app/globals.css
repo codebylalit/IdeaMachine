@@ -342,6 +342,67 @@ html.dark :focus-visible {
   outline-offset: 2px;
 }
 
+/* Remove outlines on all form fields and make inputs clearly visible in dark mode */
+input,
+textarea,
+select,
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+}
+
+html.dark .studio-input {
+  background-color: #161413;
+  border-color: rgba(236, 230, 218, 0.28);
+  color: #ECE6DA;
+}
+
+html.dark .studio-input::placeholder {
+  color: rgba(236, 230, 218, 0.52);
+}
+
+html.dark .studio-input:hover:not(:disabled) {
+  border-color: rgba(236, 230, 218, 0.4);
+}
+
+html.dark .studio-input:focus {
+  background-color: #1C1917;
+  border-color: rgba(236, 230, 218, 0.58);
+}
+
+html.dark .studio-input-elevated {
+  background-color: #282421;
+  border-color: rgba(236, 230, 218, 0.28);
+  color: #ECE6DA;
+}
+
+html.dark .studio-input-elevated::placeholder {
+  color: rgba(236, 230, 218, 0.52);
+}
+
+html.dark .studio-input-elevated:hover:not(:disabled) {
+  border-color: rgba(236, 230, 218, 0.4);
+}
+
+html.dark .studio-input-elevated:focus {
+  background-color: #2E2A27;
+  border-color: rgba(236, 230, 218, 0.58);
+}
+
+html.dark .studio-input-sheet {
+  background-color: #1A1816;
+  border-color: rgba(236, 230, 218, 0.26);
+}
+
+html.dark .studio-input-sheet:focus-within {
+  background-color: #211E1C;
+  border-color: rgba(236, 230, 218, 0.52);
+}
+
 /* Smooth infinite marquee */
 @keyframes marquee-scroll {
   0% {
