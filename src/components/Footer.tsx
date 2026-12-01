@@ -47,6 +47,8 @@ export function Footer() {
   }, [charCount, isDeleting]);
 
   const typedText = TYPING_WORD.slice(0, charCount);
+  const hasPeriod = typedText.endsWith(".");
+  const typedBody = hasPeriod ? typedText.slice(0, -1) : typedText;
 
   return (
     <footer className="border-t-2 border-ink/80 bg-[var(--footer-bg)] text-white">
@@ -95,7 +97,20 @@ export function Footer() {
               <span className="relative inline-block font-pixel text-[0.78em] tracking-normal text-[#FFF0A6]">
                 <span className="invisible">{TYPING_WORD}</span>
                 <span className="absolute inset-0 inline-flex items-baseline whitespace-nowrap">
-                  <span>{typedText}</span>
+                  <span>{typedBody}</span>
+                  {hasPeriod ? (
+                    <motion.span
+                      animate={{ opacity: [1, 1, 0, 0] }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: 0.9,
+                        times: [0, 0.49, 0.5, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      .
+                    </motion.span>
+                  ) : null}
                   <motion.span
                     animate={{ opacity: [1, 1, 0, 0] }}
                     transition={{
