@@ -57,6 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${playfairDisplay.variable} ${silkscreen.variable} ${spaceMono.variable}`}
     >
       <body className="min-h-[100dvh] bg-cream text-ink antialiased selection:bg-butter-yellow selection:text-ink">

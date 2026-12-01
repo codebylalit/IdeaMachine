@@ -7,12 +7,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   clearClientApiConfig,
   getClientApiSnapshot,
@@ -46,6 +41,12 @@ import {
   saveStudioSettings,
   subscribeStudioSettings,
 } from "@/lib/settings";
+import {
+  getServerThemeSnapshot,
+  getThemeSnapshot,
+  subscribeTheme,
+  toggleThemeMode,
+} from "@/lib/theme";
 import {
   addHistoryEntry,
   clearHistoryEntries,
@@ -103,6 +104,15 @@ export function IdeaMachineStudio() {
     getSettingsSnapshot,
     getServerSettingsSnapshot
   );
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
@@ -161,6 +171,13 @@ export function IdeaMachineStudio() {
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [isGenerating]);
+
+  const handleToggleTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      toggleThemeMode(origin);
+    },
+    []
+  );
 
   const hasAiConnected = Boolean(serverConfigured || clientApiConfig?.apiKey);
 
@@ -594,185 +611,201 @@ export function IdeaMachineStudio() {
   }, [showToast]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="flex min-h-[100dvh] flex-col bg-cream text-ink">
-        <Navbar
-          historyCount={history.length}
-          hasAiConnected={hasAiConnected}
-          onOpenHistory={() => setIsHistoryOpen(true)}
-          onOpenSettings={() => openSettingsModal("output")}
-          onOpenApiModal={() => openSettingsModal("ai")}
+    <div className="flex min-h-[100dvh] flex-col bg-cream text-ink">
+      <Navbar
+        historyCount={history.length}
+        hasAiConnected={hasAiConnected}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onOpenHistory={() => setIsHistoryOpen(true)}
+        onOpenSettings={() => openSettingsModal("output")}
+        onOpenApiModal={() => openSettingsModal("ai")}
+      />
+
+      <main className="flex-1">
+        <Hero
+          onQuickSelectMode={(mode) => {
+            updateSessionDraft((prev) => ({
+              ...prev,
+              contentType: mode,
+              studioView: "form",
+            }));
+            setSwipeDirection(-1);
+            showToast(
+              mode === "film"
+                ? "Switched studio mode to Film!"
+                : "Switched studio mode to Music!",
+              "success"
+            );
+          }}
+        />
+        <Marquee />
+
+        <section
+          ref={stageRef}
+          id="generator"
+          className="relative overflow-x-clip bg-cream py-12 sm:py-16 px-4 sm:px-6 lg:px-8"
+        >
+          <AnimatePresence mode="wait" custom={swipeDirection}>
+            {isGenerating ? (
+              <motion.div
+                key="loading"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: 40 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: -40 }
+                }
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <LoadingState onCancel={handleCancelGeneration} />
+              </motion.div>
+            ) : draft.studioView === "results" && draft.results ? (
+              <motion.div
+                key="results"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: swipeDirection * 48 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: swipeDirection * -48 }
+                }
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <GeneratedResults
+                  titles={draft.results.titles}
+                  selectedTitleIndex={draft.selectedTitleIndex}
+                  description={draft.editedDescription}
+                  hashtags={draft.activeHashtags}
+                  copiedAll={copiedAll}
+                  isGenerating={isGenerating}
+                  onSelectTitle={(idx) =>
+                    updateSessionDraft((prev) => ({
+                      ...prev,
+                      selectedTitleIndex: idx,
+                    }))
+                  }
+                  onDescriptionChange={(val) =>
+                    updateSessionDraft((prev) => ({
+                      ...prev,
+                      editedDescription: val,
+                    }))
+                  }
+                  onRemoveHashtag={handleRemoveHashtag}
+                  onCopyTitle={handleCopyTitle}
+                  onCopyDescription={handleCopyDescription}
+                  onCopyAllHashtags={handleCopyAllHashtags}
+                  onCopyEverything={handleCopyEverything}
+                  onDownloadTxt={handleDownloadTxt}
+                  onRegenerate={handleGenerate}
+                  onStartNew={handleStartNew}
+                />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="form"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: swipeDirection * 48 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: swipeDirection * -48 }
+                }
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <IdeaGenerator
+                  idea={draft.idea}
+                  contentType={draft.contentType}
+                  tone={draft.tone}
+                  language={draft.language}
+                  isGenerating={isGenerating}
+                  hasSavedResults={Boolean(draft.results)}
+                  hasAiConnected={hasAiConnected}
+                  activeModelLabel={clientApiConfig?.model ?? null}
+                  titleCount={studioSettings.titleCount}
+                  hashtagCount={studioSettings.hashtagCount}
+                  error={error}
+                  onIdeaChange={(val) => {
+                    updateSessionDraft((prev) => ({ ...prev, idea: val }));
+                    if (error) setError(null);
+                  }}
+                  onContentTypeChange={(val) =>
+                    updateSessionDraft((prev) => ({
+                      ...prev,
+                      contentType: val,
+                    }))
+                  }
+                  onToneChange={(val) =>
+                    updateSessionDraft((prev) => ({ ...prev, tone: val }))
+                  }
+                  onLanguageChange={(val) =>
+                    updateSessionDraft((prev) => ({
+                      ...prev,
+                      language: val,
+                    }))
+                  }
+                  onSubmit={handleGenerate}
+                  onRetry={handleGenerate}
+                  onViewResults={handleViewResults}
+                  onTryDemo={handleTryDemoFromError}
+                  onOpenApiModal={() => openSettingsModal("ai")}
+                  onOpenSettings={() => openSettingsModal("output")}
+                  textareaRef={textareaRef}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </section>
+
+        <ExamplePrompts
+          onSelectExample={handleSelectExample}
+          onPreviewDemo={handlePreviewDemo}
+          disabled={isGenerating}
         />
 
-        <main className="flex-1">
-          <Hero />
-          <Marquee />
+        <HowItWorks />
+      </main>
 
-          <section
-            ref={stageRef}
-            id="generator"
-            className="relative overflow-x-clip bg-cream py-12 sm:py-16 px-4 sm:px-6 lg:px-8"
-          >
-            <AnimatePresence mode="wait" custom={swipeDirection}>
-              {isGenerating ? (
-                <motion.div
-                  key="loading"
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: 40 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: -40 }
-                  }
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <LoadingState onCancel={handleCancelGeneration} />
-                </motion.div>
-              ) : draft.studioView === "results" && draft.results ? (
-                <motion.div
-                  key="results"
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: swipeDirection * 48 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: swipeDirection * -48 }
-                  }
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <GeneratedResults
-                    titles={draft.results.titles}
-                    selectedTitleIndex={draft.selectedTitleIndex}
-                    description={draft.editedDescription}
-                    hashtags={draft.activeHashtags}
-                    copiedAll={copiedAll}
-                    isGenerating={isGenerating}
-                    onSelectTitle={(idx) =>
-                      updateSessionDraft((prev) => ({
-                        ...prev,
-                        selectedTitleIndex: idx,
-                      }))
-                    }
-                    onDescriptionChange={(val) =>
-                      updateSessionDraft((prev) => ({
-                        ...prev,
-                        editedDescription: val,
-                      }))
-                    }
-                    onRemoveHashtag={handleRemoveHashtag}
-                    onCopyTitle={handleCopyTitle}
-                    onCopyDescription={handleCopyDescription}
-                    onCopyAllHashtags={handleCopyAllHashtags}
-                    onCopyEverything={handleCopyEverything}
-                    onDownloadTxt={handleDownloadTxt}
-                    onRegenerate={handleGenerate}
-                    onStartNew={handleStartNew}
-                  />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="form"
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: swipeDirection * 48 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: swipeDirection * -48 }
-                  }
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <IdeaGenerator
-                    idea={draft.idea}
-                    contentType={draft.contentType}
-                    tone={draft.tone}
-                    language={draft.language}
-                    isGenerating={isGenerating}
-                    hasSavedResults={Boolean(draft.results)}
-                    hasAiConnected={hasAiConnected}
-                    activeModelLabel={clientApiConfig?.model ?? null}
-                    titleCount={studioSettings.titleCount}
-                    hashtagCount={studioSettings.hashtagCount}
-                    error={error}
-                    onIdeaChange={(val) => {
-                      updateSessionDraft((prev) => ({ ...prev, idea: val }));
-                      if (error) setError(null);
-                    }}
-                    onContentTypeChange={(val) =>
-                      updateSessionDraft((prev) => ({
-                        ...prev,
-                        contentType: val,
-                      }))
-                    }
-                    onToneChange={(val) =>
-                      updateSessionDraft((prev) => ({ ...prev, tone: val }))
-                    }
-                    onLanguageChange={(val) =>
-                      updateSessionDraft((prev) => ({
-                        ...prev,
-                        language: val,
-                      }))
-                    }
-                    onSubmit={handleGenerate}
-                    onRetry={handleGenerate}
-                    onViewResults={handleViewResults}
-                    onTryDemo={handleTryDemoFromError}
-                    onOpenApiModal={() => openSettingsModal("ai")}
-                    onOpenSettings={() => openSettingsModal("output")}
-                    textareaRef={textareaRef}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </section>
+      <Footer />
 
-          <ExamplePrompts
-            onSelectExample={handleSelectExample}
-            onPreviewDemo={handlePreviewDemo}
-            disabled={isGenerating}
-          />
+      <HistoryDrawer
+        isOpen={isHistoryOpen}
+        entries={history}
+        onClose={() => setIsHistoryOpen(false)}
+        onSelectEntry={handleReopenHistoryEntry}
+        onDeleteEntry={handleDeleteHistoryEntry}
+        onClearHistory={handleClearHistory}
+      />
 
-          <HowItWorks />
-        </main>
+      <StudioSettingsModal
+        isOpen={isSettingsOpen}
+        initialTab={settingsTab}
+        theme={theme}
+        serverConfigured={serverConfigured}
+        currentSettings={studioSettings}
+        currentApiConfig={clientApiConfig}
+        onClose={() => setIsSettingsOpen(false)}
+        onSaveSettings={handleSaveSettings}
+        onResetSettings={handleResetSettings}
+        onSaveApiConfig={handleSaveApiConfig}
+        onClearApiConfig={handleClearApiConfig}
+        onPreviewDemo={handleTryDemoFromError}
+      />
 
-        <Footer />
-
-        <HistoryDrawer
-          isOpen={isHistoryOpen}
-          entries={history}
-          onClose={() => setIsHistoryOpen(false)}
-          onSelectEntry={handleReopenHistoryEntry}
-          onDeleteEntry={handleDeleteHistoryEntry}
-          onClearHistory={handleClearHistory}
-        />
-
-        <StudioSettingsModal
-          isOpen={isSettingsOpen}
-          initialTab={settingsTab}
-          serverConfigured={serverConfigured}
-          currentSettings={studioSettings}
-          currentApiConfig={clientApiConfig}
-          onClose={() => setIsSettingsOpen(false)}
-          onSaveSettings={handleSaveSettings}
-          onResetSettings={handleResetSettings}
-          onSaveApiConfig={handleSaveApiConfig}
-          onClearApiConfig={handleClearApiConfig}
-          onPreviewDemo={handleTryDemoFromError}
-        />
-
-        <Toast toast={toast} />
-      </div>
-    </MotionConfig>
+      <Toast toast={toast} />
+    </div>
   );
 }

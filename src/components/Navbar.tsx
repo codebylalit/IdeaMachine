@@ -1,13 +1,16 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { History, SlidersHorizontal, Sparkles } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { History, Moon, SlidersHorizontal, Sparkles, Sun } from "lucide-react";
 import { TACTILE_HOVER, TACTILE_TAP } from "@/lib/motion";
+import type { ThemeMode } from "@/lib/theme";
 
 interface NavbarProps {
   historyCount: number;
   hasAiConnected: boolean;
+  theme: ThemeMode;
+  onToggleTheme: (origin?: { x: number; y: number }) => void;
   onOpenHistory: () => void;
   onOpenSettings: () => void;
   onOpenApiModal: () => void;
@@ -16,16 +19,20 @@ interface NavbarProps {
 export function IdeaMachineLogo({ light = false }: { light?: boolean }) {
   return (
     <span
-      className={`inline-flex items-baseline gap-0.5 text-xl sm:text-2xl tracking-tight select-none ${
-        light ? "text-white" : "text-ink"
-      }`}
+      className={`inline-flex items-baseline gap-0.5 text-xl sm:text-2xl tracking-tight select-none ${light ? "text-white" : "text-ink"
+        }`}
     >
       <span className="font-extrabold">idea</span>
-      <span className="mx-1 inline-flex items-center justify-center rounded-md border-[1.5px] border-ink bg-butter-yellow px-1.5 py-0.5 font-pixel text-sm sm:text-base text-ink shadow-[2px_2px_0px_#252321]">
+      <span
+        className={`mx-1 inline-flex items-center justify-center rounded-md border-[1.5px] px-1.5 py-0.5 font-pixel text-sm sm:text-base shadow-[2px_2px_0px_#252321] ${light
+          ? "border-[#252321] bg-[#FFF0A6] text-[#252321]"
+          : "border-ink bg-butter-yellow text-ink"
+          }`}
+      >
         m
       </span>
       <span className="font-serif italic font-semibold">achine</span>
-      <span className="font-extrabold text-soft-pink drop-shadow-[1px_1px_0px_#252321]">
+      <span className="font-extrabold text-[#F5CFDB] drop-shadow-[1px_1px_0px_#252321]">
         .
       </span>
     </span>
@@ -35,6 +42,8 @@ export function IdeaMachineLogo({ light = false }: { light?: boolean }) {
 export function Navbar({
   historyCount,
   hasAiConnected,
+  theme,
+  onToggleTheme,
   onOpenHistory,
   onOpenSettings,
   onOpenApiModal,
@@ -60,6 +69,41 @@ export function Navbar({
           >
             How it works
           </a>
+
+          <motion.button
+            type="button"
+            whileHover={TACTILE_HOVER}
+            whileTap={TACTILE_TAP}
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              onToggleTheme({
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+              });
+            }}
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+            className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-ink bg-white text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ opacity: 0, rotate: -45, scale: 0.6 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 45, scale: 0.6 }}
+                transition={{ duration: 0.2 }}
+                className="inline-flex items-center justify-center"
+              >
+                {theme === "dark" ? (
+                  <Sun className="h-3.5 w-3.5" strokeWidth={2.3} />
+                ) : (
+                  <Moon className="h-3.5 w-3.5" strokeWidth={2.3} />
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
 
           <motion.button
             type="button"
@@ -96,18 +140,16 @@ export function Navbar({
             whileTap={TACTILE_TAP}
             onClick={onOpenApiModal}
             aria-label="Configure Gemini API key and model"
-            className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink cursor-pointer ${
-              hasAiConnected ? "bg-pastel-blue" : "bg-butter-yellow"
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink cursor-pointer ${hasAiConnected ? "bg-pastel-blue" : "bg-butter-yellow"
+              }`}
           >
             <Sparkles className="h-3 w-3" strokeWidth={2.2} />
             <span className="hidden sm:inline">AI-powered</span>
             <span className="sm:hidden">AI</span>
             <span
               aria-hidden="true"
-              className={`h-2 w-2 rounded-full border border-ink ${
-                hasAiConnected ? "bg-sage-green" : "bg-soft-pink"
-              }`}
+              className={`h-2 w-2 rounded-full border border-ink ${hasAiConnected ? "bg-sage-green" : "bg-soft-pink"
+                }`}
             />
           </motion.button>
         </div>

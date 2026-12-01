@@ -13,6 +13,13 @@ interface ExamplePromptsProps {
   disabled?: boolean;
 }
 
+const EXAMPLE_BG_CLASSES = [
+  "bg-butter-yellow",
+  "bg-soft-pink",
+  "bg-pastel-blue",
+  "bg-sage-green",
+] as const;
+
 export function ExamplePrompts({
   onSelectExample,
   onPreviewDemo,
@@ -41,6 +48,8 @@ export function ExamplePrompts({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {EXAMPLE_PROMPTS.map((example, idx) => {
             const Icon = example.contentType === "music" ? Music2 : Clapperboard;
+            const bgClass =
+              EXAMPLE_BG_CLASSES[idx % EXAMPLE_BG_CLASSES.length];
             return (
               <motion.article
                 key={example.id}
@@ -48,8 +57,7 @@ export function ExamplePrompts({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.3, delay: idx * 0.05 }}
-                style={{ backgroundColor: example.bgColor }}
-                className="flex flex-col justify-between rounded-xl p-5 text-left zine-card-sm transition-transform hover:-translate-y-1"
+                className={`flex flex-col justify-between rounded-xl ${bgClass} p-5 text-left zine-card-sm transition-transform hover:-translate-y-1`}
               >
                 <div>
                   <div className="mb-3 flex items-center justify-between gap-2">
@@ -90,7 +98,7 @@ export function ExamplePrompts({
                     whileTap={disabled ? undefined : TACTILE_TAP}
                     onClick={() => onPreviewDemo(example)}
                     aria-label={`Preview sample output for ${example.title}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-white hover:bg-ink/85 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex items-center gap-1 rounded-full border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-on-ink hover:opacity-90 transition-opacity cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Eye className="h-3.5 w-3.5" strokeWidth={2.2} />
                     <span>Preview demo</span>

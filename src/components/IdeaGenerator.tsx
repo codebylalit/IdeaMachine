@@ -230,7 +230,7 @@ export function IdeaGenerator({
               <span
                 aria-live="polite"
                 className={`font-mono text-xs font-semibold ${
-                  isNearLimit ? "text-red-700" : "text-ink/60"
+                  isNearLimit ? "text-danger" : "text-ink/65"
                 }`}
               >
                 {charCount.toLocaleString()} / {MAX_IDEA_LENGTH.toLocaleString()}
@@ -246,7 +246,7 @@ export function IdeaGenerator({
               disabled={isGenerating}
               onChange={(e) => onIdeaChange(e.target.value)}
               placeholder={IDEA_PLACEHOLDERS[contentType]}
-              className="w-full resize-y rounded-xl border-[1.5px] border-ink bg-cream/40 px-4 py-3.5 text-base leading-relaxed text-ink placeholder:text-ink/45 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ink/20 disabled:cursor-not-allowed disabled:opacity-70 min-h-[128px]"
+              className="w-full resize-y rounded-xl border-[1.5px] border-ink bg-cream/40 px-4 py-3.5 text-base leading-relaxed text-ink placeholder:text-ink/55 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ink/20 disabled:cursor-not-allowed disabled:opacity-70 min-h-[128px]"
             />
           </div>
 

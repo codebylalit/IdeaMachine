@@ -28,6 +28,7 @@ import {
   MIN_HASHTAG_COUNT,
   MIN_TITLE_COUNT,
 } from "@/lib/constants";
+import type { ThemeMode } from "@/lib/theme";
 import type { StudioSettings } from "@/types/idea";
 
 export type SettingsTab = "output" | "ai";
@@ -35,6 +36,7 @@ export type SettingsTab = "output" | "ai";
 interface StudioSettingsModalProps {
   isOpen: boolean;
   initialTab?: SettingsTab;
+  theme?: ThemeMode;
   serverConfigured: boolean;
   currentSettings: StudioSettings;
   currentApiConfig: ClientApiConfig | null;
@@ -52,6 +54,7 @@ const HASHTAG_PRESETS = [5, 12, 18, 25, 30] as const;
 export function StudioSettingsModal({
   isOpen,
   initialTab = "output",
+  theme = "light",
   serverConfigured,
   currentSettings,
   currentApiConfig,
@@ -256,31 +259,49 @@ export function StudioSettingsModal({
                 </button>
               </div>
 
-              {/* Liquid Sliding Pill Tab Switcher */}
+              {/* Juicy Jelly-Pill Tab Switcher */}
               <div
                 role="tablist"
                 aria-label="Settings sections"
-                className="relative mt-4 grid w-full max-w-[340px] grid-cols-2 rounded-full border-[1.5px] border-ink bg-white p-1"
+                className="relative mt-4 grid w-full max-w-[340px] grid-cols-2 overflow-hidden rounded-full border-[1.5px] border-ink bg-white p-1 shadow-[2px_2px_0px_#252321]"
               >
                 <motion.div
                   aria-hidden="true"
                   initial={false}
                   animate={{
-                    x: activeTab === "output" ? "0%" : "100%",
-                    backgroundColor:
-                      activeTab === "output" ? "#F5CFDB" : "#D5EDF0",
+                    left: activeTab === "output" ? "4px" : "50%",
                   }}
                   transition={{
-                    x: {
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 24,
-                      mass: 0.9,
-                    },
-                    backgroundColor: { duration: 0.28, ease: "easeInOut" },
+                    type: "spring",
+                    stiffness: 280,
+                    damping: 22,
+                    mass: 0.9,
                   }}
-                  className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full border border-ink shadow-[1.5px_1.5px_0px_#252321]"
-                />
+                  className="pointer-events-none absolute top-1 bottom-1 w-[calc(50%-4px)]"
+                >
+                  <motion.div
+                    key={activeTab}
+                    initial={{ scaleX: 1.08, scaleY: 0.92 }}
+                    animate={{
+                      scaleX: 1,
+                      scaleY: 1,
+                      backgroundColor:
+                        activeTab === "output"
+                          ? theme === "dark"
+                            ? "#442834"
+                            : "#F5CFDB"
+                          : theme === "dark"
+                            ? "#223B40"
+                            : "#D5EDF0",
+                    }}
+                    transition={{
+                      scaleX: { type: "spring", stiffness: 320, damping: 20 },
+                      scaleY: { type: "spring", stiffness: 320, damping: 20 },
+                      backgroundColor: { duration: 0.28, ease: "easeInOut" },
+                    }}
+                    className="h-full w-full rounded-full border border-ink/80"
+                  />
+                </motion.div>
 
                 {(
                   [
@@ -299,19 +320,27 @@ export function StudioSettingsModal({
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
                   return (
-                    <button
+                    <motion.button
                       key={tab.id}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
+                      whileTap={{ scale: 0.94, y: 1 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 20 }}
                       onClick={() => setActiveTab(tab.id)}
                       className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                        isActive ? "text-ink" : "text-ink/70 hover:text-ink"
+                        isActive ? "text-ink" : "text-ink/65 hover:text-ink"
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      <motion.span
+                        animate={isActive ? { scale: [0.85, 1.2, 1], rotate: [0, -8, 0] } : { scale: 1 }}
+                        transition={{ duration: 0.28 }}
+                        className="inline-flex"
+                      >
+                        <Icon className="h-3.5 w-3.5" strokeWidth={2.3} />
+                      </motion.span>
                       <span>{tab.label}</span>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -327,10 +356,10 @@ export function StudioSettingsModal({
                   {activeTab === "output" ? (
                     <motion.div
                       key="tab-output"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.14 }}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 16 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className="space-y-5"
                     >
                   {/* Number of Titles */}
@@ -680,10 +709,10 @@ export function StudioSettingsModal({
                   ) : (
                     <motion.div
                       key="tab-ai"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.14 }}
+                      initial={{ opacity: 0, x: 16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -16 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className="space-y-5"
                     >
                   {serverConfigured && !currentApiConfig && (
@@ -741,7 +770,7 @@ export function StudioSettingsModal({
                         placeholder="AIza..."
                         autoComplete="off"
                         spellCheck={false}
-                        className="w-full rounded-xl border-[1.5px] border-ink bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/20"
+                        className="w-full rounded-xl border-[1.5px] border-ink bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-ink placeholder:text-ink/55 focus:outline-none focus:ring-2 focus:ring-ink/20"
                       />
                       <button
                         type="button"
@@ -758,7 +787,7 @@ export function StudioSettingsModal({
                     </div>
 
                     {keyError && (
-                      <p className="mt-1.5 text-xs font-semibold text-red-700">
+                      <p className="mt-1.5 text-xs font-semibold text-danger">
                         {keyError}
                       </p>
                     )}

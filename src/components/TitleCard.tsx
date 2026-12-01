@@ -71,7 +71,7 @@ export function TitleCard({
               >
                 <span
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-ink font-mono text-xs font-bold transition-colors ${isSelected
-                    ? "bg-ink text-white"
+                    ? "bg-ink text-on-ink"
                     : "bg-cream text-ink/80"
                     }`}
                 >

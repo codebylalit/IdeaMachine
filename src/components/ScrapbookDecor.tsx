@@ -10,7 +10,7 @@ export function VintageFilmCamera({ className = "w-28 h-24" }: DecorProps) {
       viewBox="0 0 140 120"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       {/* Die-cut sticker shadow */}
       <g transform="translate(3, 3)" opacity="0.9">
@@ -93,7 +93,7 @@ export function RetroHeadphones({ className = "w-24 h-24" }: DecorProps) {
       viewBox="0 0 120 120"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       {/* Offset shadow */}
       <g transform="translate(3, 3)" opacity="0.9">
@@ -181,7 +181,7 @@ export function VinylRecord({ className = "w-28 h-24" }: DecorProps) {
       viewBox="0 0 140 112"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       {/* Sleeve shadow */}
       <rect x="13" y="15" width="76" height="84" rx="6" fill="#252321" />
@@ -240,7 +240,7 @@ export function FilmStrip({ className = "w-28 h-16" }: DecorProps) {
       viewBox="0 0 144 72"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       <rect x="6" y="8" width="132" height="56" rx="6" fill="#252321" />
       <rect
@@ -275,7 +275,7 @@ export function GoldenStar({ className = "w-8 h-8" }: DecorProps) {
       viewBox="0 0 40 40"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       <path
         d="M21 4L25.5 14.2L36.5 15.6L28.2 23.2L30.4 34.2L21 28.8L11.6 34.2L13.8 23.2L5.5 15.6L16.5 14.2L21 4Z"
@@ -299,7 +299,7 @@ export function HandDrawnSparkle({ className = "w-7 h-7" }: DecorProps) {
       viewBox="0 0 36 36"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       <path
         d="M18 3C19.2 12.5 23.5 16.8 33 18C23.5 19.2 19.2 23.5 18 33C16.8 23.5 12.5 19.2 3 18C12.5 16.8 16.8 12.5 18 3Z"
@@ -318,7 +318,7 @@ export function PixelCursor({ className = "w-8 h-8" }: DecorProps) {
       viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       <path
         d="M7 4V24L12.5 18.8L16.5 27.5L20 25.8L16 17.2H23.5L7 4Z"
@@ -342,7 +342,7 @@ export function PixelHand({ className = "w-10 h-10" }: DecorProps) {
       viewBox="0 0 36 36"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       <path
         d="M14 4H18V15H21V13H25V15H28V16H31V27C31 30 28.5 32 25 32H14C10.5 32 8 29 7 25L4.5 19C3.8 17.4 5.2 15.8 6.8 16.5L11 19V7C11 5.3 12.3 4 14 4Z"
@@ -364,7 +364,7 @@ export function SpeechBubbleDots({ className = "w-12 h-10" }: DecorProps) {
       viewBox="0 0 56 44"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`sticker-svg ${className}`}
     >
       <path
         d="M10 6H46C49.3 6 52 8.7 52 12V28C52 31.3 49.3 34 46 34H22L13 41V34H10C6.7 34 4 31.3 4 28V12C4 8.7 6.7 6 10 6Z"
