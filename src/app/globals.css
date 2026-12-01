@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #FAF8F0;
+  --pastel-blue: #D5EDF0;
+  --soft-pink: #F5CFDB;
+  --butter-yellow: #FFF0A6;
+  --sage-green: #D6E4BD;
+  --ink: #252321;
+  --white: #FFFFFF;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-pastel-blue: var(--pastel-blue);
+  --color-soft-pink: var(--soft-pink);
+  --color-butter-yellow: var(--butter-yellow);
+  --color-sage-green: var(--sage-green);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-pixel: var(--font-silkscreen), monospace;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle editorial paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(37, 35, 33, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(37, 35, 33, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Editorial graph-paper grid background */
+.editorial-grid {
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(to right, rgba(37, 35, 33, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 35, 33, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Zine / Sticker offset shadows */
+.zine-card {
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.zine-card-sm {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.zine-btn {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 140ms ease;
+}
+
+.zine-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.zine-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.zine-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0px rgba(37, 35, 33, 0.45);
+}
+
+/* Outlined display bubble letter effect inspired by editorial collage */
+.bubble-letter {
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 3px 3px 0px var(--ink);
+}
+
+.bubble-letter-light {
+  -webkit-text-stroke: 1.75px var(--white);
+  color: transparent;
+}
+
+/* Accessible visible focus */
+:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Smooth infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
