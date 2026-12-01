@@ -90,7 +90,7 @@ export function Footer() {
         <div className="relative pt-8 pb-4">
           <div
             aria-label="Less typing. More creating."
-            className="select-none text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.02]"
+            className="select-none text-[2.15rem] sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.04] sm:leading-[1.02]"
           >
             <span aria-hidden="true" className="block">
               <span>Less </span>

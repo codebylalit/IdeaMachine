@@ -31,7 +31,7 @@ export function TitleCard({
   }
 
   return (
-    <div className="rounded-2xl bg-soft-pink p-5 sm:p-6 zine-card">
+    <div className="rounded-2xl bg-soft-pink p-4 sm:p-6 zine-card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink/70">
@@ -47,7 +47,7 @@ export function TitleCard({
       </div>
 
       <div
-        className={`overflow-hidden rounded-xl border-[1.5px] border-ink bg-white divide-y divide-ink/15 ${titles.length > 7 ? "max-h-[540px] overflow-y-auto" : ""
+        className={`overflow-hidden rounded-xl border-[1.5px] border-ink bg-white divide-y divide-ink/15 ${titles.length > 7 ? "max-h-[420px] sm:max-h-[540px] overflow-y-auto overscroll-contain" : ""
           }`}
         role="radiogroup"
         aria-label="Generated YouTube titles"
@@ -58,7 +58,7 @@ export function TitleCard({
           return (
             <div
               key={`${index}-${title}`}
-              className={`flex items-center justify-between gap-3 px-4 py-3.5 transition-colors ${isSelected ? "bg-butter-yellow/65" : "bg-white hover:bg-cream/60"
+              className={`flex items-center justify-between gap-2.5 sm:gap-3 px-3 sm:px-4 py-3 sm:py-3.5 transition-colors ${isSelected ? "bg-butter-yellow/65" : "bg-white hover:bg-cream/60"
                 }`}
             >
               <motion.button
@@ -99,7 +99,7 @@ export function TitleCard({
                 onClick={() => handleCopy(title, index)}
                 aria-label={`Copy title ${index + 1}`}
                 title={isCopied ? "Copied" : "Copy title"}
-                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/80 transition-colors cursor-pointer ${isCopied
+                className={`inline-flex h-9 w-9 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-ink/80 transition-colors cursor-pointer ${isCopied
                   ? "bg-sage-green text-ink"
                   : "bg-cream/80 text-ink hover:bg-butter-yellow"
                   }`}

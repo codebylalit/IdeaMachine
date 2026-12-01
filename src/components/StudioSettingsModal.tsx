@@ -207,7 +207,7 @@ export function StudioSettingsModal({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="studio-settings-title"
@@ -227,10 +227,10 @@ export function StudioSettingsModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-cream zine-card"
+            className="relative z-10 flex max-h-[92dvh] sm:max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl bg-cream zine-card"
           >
             {/* Header */}
-            <div className="border-b-[1.5px] border-ink bg-butter-yellow px-5 py-4 sm:px-6">
+            <div className="border-b-[1.5px] border-ink bg-butter-yellow px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-ink/80">
@@ -349,9 +349,9 @@ export function StudioSettingsModal({
             {/* Anchored Scrollable Body (keeps modal shell steady when switching tabs) */}
             <form
               onSubmit={handleSaveAll}
-              className="flex flex-1 flex-col overflow-hidden"
+              className="flex min-h-0 flex-1 flex-col overflow-hidden"
             >
-              <div className="h-[430px] sm:h-[460px] overflow-y-auto p-5 sm:p-6">
+              <div className="min-h-0 flex-1 sm:flex-none sm:h-[460px] overflow-y-auto overscroll-contain p-4 sm:p-6">
                 <AnimatePresence mode="wait" initial={false}>
                   {activeTab === "output" ? (
                     <motion.div
@@ -415,7 +415,7 @@ export function StudioSettingsModal({
                               MAX_TITLE_COUNT
                             )
                           }
-                          className="studio-input w-11 rounded-md border border-ink/20 bg-cream/60 py-0.5 text-center font-mono text-sm font-bold text-ink transition-colors focus:bg-butter-yellow focus:outline-none"
+                          className="studio-input w-12 rounded-md border border-ink/20 bg-cream/60 py-0.5 text-center font-mono text-base sm:text-sm font-bold text-ink transition-colors focus:bg-butter-yellow focus:outline-none"
                         />
                         <button
                           type="button"
@@ -533,7 +533,7 @@ export function StudioSettingsModal({
                               MAX_HASHTAG_COUNT
                             )
                           }
-                          className="studio-input w-11 rounded-md border border-ink/20 bg-cream/60 py-0.5 text-center font-mono text-sm font-bold text-ink transition-colors focus:bg-butter-yellow focus:outline-none"
+                          className="studio-input w-12 rounded-md border border-ink/20 bg-cream/60 py-0.5 text-center font-mono text-base sm:text-sm font-bold text-ink transition-colors focus:bg-butter-yellow focus:outline-none"
                         />
                         <button
                           type="button"
@@ -770,7 +770,7 @@ export function StudioSettingsModal({
                         placeholder="AIza..."
                         autoComplete="off"
                         spellCheck={false}
-                        className="studio-input-elevated w-full rounded-xl border-[1.5px] border-ink bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-ink placeholder:text-ink/55 transition-colors focus:outline-none"
+                        className="studio-input-elevated w-full rounded-xl border-[1.5px] border-ink bg-white py-2.5 pl-3.5 pr-11 text-base sm:text-sm font-mono text-ink placeholder:text-ink/55 transition-colors focus:outline-none"
                       />
                       <button
                         type="button"
@@ -804,7 +804,7 @@ export function StudioSettingsModal({
                       id="gemini-model-select"
                       value={model}
                       onChange={(e) => setModel(e.target.value)}
-                      className="studio-input-elevated w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-colors cursor-pointer focus:outline-none"
+                      className="studio-input-elevated w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-colors cursor-pointer focus:outline-none"
                     >
                       {SUPPORTED_CLIENT_MODELS.map((item) => (
                         <option key={item.id} value={item.id}>
@@ -828,7 +828,7 @@ export function StudioSettingsModal({
               </div>
 
               {/* Footer Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t-[1.5px] border-ink/15 bg-cream px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t-[1.5px] border-ink/15 bg-cream px-4 py-3.5 sm:px-6 sm:py-4">
                 <div className="flex flex-wrap items-center gap-2">
                   {activeTab === "output" ? (
                     <button

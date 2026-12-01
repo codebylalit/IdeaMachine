@@ -122,7 +122,7 @@ export function IdeaGenerator({
       <form
         onSubmit={handleFormSubmit}
         noValidate
-        className="rounded-2xl bg-white p-5 sm:p-8 zine-card"
+        className="rounded-2xl bg-white p-4 sm:p-8 zine-card"
       >
           {/* 1. Content Type */}
           <fieldset className="mb-6">
@@ -153,7 +153,7 @@ export function IdeaGenerator({
                 </motion.button>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               {(
                 [
                   {
@@ -268,7 +268,7 @@ export function IdeaGenerator({
                       whileHover={isGenerating ? undefined : TACTILE_HOVER}
                       whileTap={isGenerating ? undefined : TACTILE_TAP}
                       onClick={() => onToneChange(item)}
-                      className={`rounded-full border-[1.5px] border-ink px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
+                      className={`rounded-full border-[1.5px] border-ink px-3.5 py-2 sm:py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
                         isSelected
                           ? "bg-sage-green text-ink shadow-[2px_2px_0px_#252321]"
                           : "bg-white text-ink/85 hover:bg-cream"
@@ -295,7 +295,7 @@ export function IdeaGenerator({
                 value={language}
                 disabled={isGenerating}
                 onChange={(e) => onLanguageChange(e.target.value as LanguageOption)}
-                className="studio-input w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-colors cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                className="studio-input w-full rounded-xl border-[1.5px] border-ink bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] transition-colors cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {LANGUAGE_OPTIONS.map((lang) => (
                   <option key={lang} value={lang}>

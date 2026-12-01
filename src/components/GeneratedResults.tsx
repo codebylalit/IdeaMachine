@@ -60,33 +60,33 @@ export function GeneratedResults({
         </span>
         <h2
           id="results-heading"
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink"
+          className="text-[1.75rem] sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink"
         >
           Fresh out of{" "}
           <span className="font-serif italic font-semibold">HookCraft.</span>
         </h2>
-        <p className="mt-2.5 text-base sm:text-lg text-ink/75 font-medium">
+        <p className="mt-2.5 text-sm sm:text-lg text-ink/75 font-medium">
           Your next upload just got a little easier.
         </p>
       </div>
 
       {/* Global Action Bar */}
-      <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
+      <div className="mb-7 sm:mb-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2.5 sm:gap-3">
         <motion.button
           type="button"
           whileHover={TACTILE_HOVER}
           whileTap={TACTILE_TAP}
           onClick={onCopyEverything}
-          className="zine-btn inline-flex items-center gap-2 rounded-full bg-butter-yellow px-5 py-2.5 text-sm font-extrabold text-ink cursor-pointer"
+          className="zine-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-butter-yellow px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold text-ink cursor-pointer"
         >
           {copiedAll ? (
             <>
-              <CheckCheck className="h-4 w-4" strokeWidth={2.4} />
-              <span>Copied everything!</span>
+              <CheckCheck className="h-4 w-4 shrink-0" strokeWidth={2.4} />
+              <span>Copied all!</span>
             </>
           ) : (
             <>
-              <Copy className="h-4 w-4" strokeWidth={2.2} />
+              <Copy className="h-4 w-4 shrink-0" strokeWidth={2.2} />
               <span>Copy everything</span>
             </>
           )}
@@ -98,9 +98,9 @@ export function GeneratedResults({
           whileHover={isGenerating ? undefined : TACTILE_HOVER}
           whileTap={isGenerating ? undefined : TACTILE_TAP}
           onClick={onRegenerate}
-          className="zine-btn inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink cursor-pointer"
+          className="zine-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-ink cursor-pointer"
         >
-          <RefreshCw className="h-4 w-4" strokeWidth={2.2} />
+          <RefreshCw className="h-4 w-4 shrink-0" strokeWidth={2.2} />
           <span>Regenerate</span>
         </motion.button>
 
@@ -109,10 +109,10 @@ export function GeneratedResults({
           whileHover={TACTILE_HOVER}
           whileTap={TACTILE_TAP}
           onClick={onDownloadTxt}
-          className="zine-btn inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink cursor-pointer"
+          className="zine-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-ink cursor-pointer"
         >
-          <Download className="h-4 w-4" strokeWidth={2.2} />
-          <span>Download as TXT</span>
+          <Download className="h-4 w-4 shrink-0" strokeWidth={2.2} />
+          <span>Download TXT</span>
         </motion.button>
 
         <motion.button
@@ -120,10 +120,10 @@ export function GeneratedResults({
           whileHover={TACTILE_HOVER}
           whileTap={TACTILE_TAP}
           onClick={onStartNew}
-          className="zine-btn inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-bold text-ink cursor-pointer"
+          className="zine-btn inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-cream px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-ink cursor-pointer"
         >
-          <PlusCircle className="h-4 w-4" strokeWidth={2.2} />
-          <span>Start a new idea</span>
+          <PlusCircle className="h-4 w-4 shrink-0" strokeWidth={2.2} />
+          <span>Start new idea</span>
         </motion.button>
       </div>
 

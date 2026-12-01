@@ -90,7 +90,7 @@ export function Hero({ onQuickSelectMode }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b-[1.5px] border-ink bg-cream paper-grain pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16"
+      className="relative overflow-hidden border-b-[1.5px] border-ink bg-cream paper-grain pt-8 pb-8 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16"
     >
       <div className="mx-auto max-w-6xl relative px-4 sm:px-6 lg:px-8">
         {/* Top-left clickable Golden Star */}
@@ -111,9 +111,9 @@ export function Hero({ onQuickSelectMode }: HeroProps) {
           whileHover={{ scale: 1.15, rotate: -8 + starSpins * 360 + 12 }}
           whileTap={{ scale: 0.85 }}
           transition={SPRING_POP}
-          className="hidden md:block absolute left-6 -top-2 z-20 cursor-pointer rounded-full focus-visible:outline-offset-4"
+          className="absolute left-3 -top-3 md:left-6 md:-top-2 z-20 cursor-pointer rounded-full focus-visible:outline-offset-4"
         >
-          <GoldenStar className="w-9 h-9" />
+          <GoldenStar className="w-7 h-7 md:w-9 md:h-9" />
         </motion.button>
 
         {/* Left clickable Film Strip */}
@@ -236,7 +236,7 @@ export function Hero({ onQuickSelectMode }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.05 }}
-            className="select-none text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-extrabold tracking-tight leading-[1.02] text-ink"
+            className="select-none text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-extrabold tracking-tight leading-[1.06] sm:leading-[1.02] text-ink"
           >
             <span aria-hidden="true" className="block">
               <span className="inline-block rounded-xl border-2 border-ink bg-butter-yellow px-2.5 py-0.5 mr-1 shadow-[3px_3px_0px_#252321] -rotate-2">
@@ -319,7 +319,7 @@ export function Hero({ onQuickSelectMode }: HeroProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.12 }}
-            className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-ink/80 font-medium"
+            className="mt-5 sm:mt-6 max-w-xl px-1 sm:px-0 text-[15px] sm:text-lg leading-relaxed text-ink/80 font-medium"
           >
             Turn your next song or film into scroll-stopping YouTube titles,
             descriptions and hashtags. A little creative magic, powered by AI.
@@ -331,7 +331,7 @@ export function Hero({ onQuickSelectMode }: HeroProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
-          className="relative z-10 mt-8 sm:mt-10 flex items-end justify-center gap-3 sm:gap-8 md:gap-12"
+          className="relative z-10 mt-6 sm:mt-10 flex items-end justify-center gap-5 sm:gap-8 md:gap-12"
         >
           {/* Floating playful interaction hint pill */}
           <AnimatePresence>

@@ -109,7 +109,7 @@ export function HistoryDrawer({
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
               {entries.length === 0 ? (
                 <div className="mt-8 rounded-2xl border-[1.5px] border-dashed border-ink/50 bg-white p-6 text-center">
                   <p className="font-serif italic text-xl font-bold text-ink">

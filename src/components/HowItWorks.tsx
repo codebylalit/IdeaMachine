@@ -30,7 +30,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="bg-cream py-12 sm:py-16 px-4 sm:px-6 lg:px-8"
+      className="bg-cream py-10 sm:py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 text-center">

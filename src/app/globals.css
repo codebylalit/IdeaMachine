@@ -342,6 +342,15 @@ html.dark :focus-visible {
   outline-offset: 2px;
 }
 
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Remove outlines on all form fields and make inputs clearly visible in dark mode */
 input,
 textarea,

@@ -27,7 +27,7 @@ export function DescriptionCard({
   }
 
   return (
-    <div className="rounded-2xl bg-pastel-blue p-5 sm:p-6 zine-card">
+    <div className="rounded-2xl bg-pastel-blue p-4 sm:p-6 zine-card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink/70">
@@ -68,7 +68,7 @@ export function DescriptionCard({
           rows={7}
           value={description}
           onChange={(e) => onDescriptionChange(e.target.value)}
-          className="block w-full resize-none bg-transparent p-4 text-sm leading-[1.65] text-ink focus:outline-none min-h-[188px]"
+          className="block w-full resize-none bg-transparent p-3.5 sm:p-4 text-base sm:text-sm leading-[1.65] text-ink focus:outline-none min-h-[188px]"
         />
         <div className="flex items-center justify-between gap-2 border-t border-ink/10 bg-cream/40 px-4 py-2 font-mono text-[11px] text-ink/65">
           <span>Click anywhere above to edit before copying</span>

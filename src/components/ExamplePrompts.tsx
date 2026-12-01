@@ -28,7 +28,7 @@ export function ExamplePrompts({
   return (
     <section
       aria-labelledby="examples-heading"
-      className="border-y-[1.5px] border-ink editorial-grid py-12 sm:py-16 px-4 sm:px-6 lg:px-8"
+      className="border-y-[1.5px] border-ink editorial-grid py-10 sm:py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 text-center">

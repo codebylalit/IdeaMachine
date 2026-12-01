@@ -27,7 +27,7 @@ export function HashtagCard({
   }
 
   return (
-    <div className="rounded-2xl bg-sage-green p-5 sm:p-6 zine-card">
+    <div className="rounded-2xl bg-sage-green p-4 sm:p-6 zine-card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink/70">
@@ -65,7 +65,7 @@ export function HashtagCard({
           All hashtags removed. Regenerate to fetch a fresh set.
         </p>
       ) : (
-        <div className="rounded-xl border-[1.5px] border-ink bg-white p-4">
+        <div className="rounded-xl border-[1.5px] border-ink bg-white p-3.5 sm:p-4">
           <ul
             className="flex flex-wrap gap-2"
             aria-label="Generated hashtags"
@@ -87,9 +87,9 @@ export function HashtagCard({
                     whileTap={{ scale: 0.82 }}
                     onClick={() => onRemoveHashtag(index)}
                     aria-label={`Remove ${tag}`}
-                    className="flex h-4 w-4 items-center justify-center rounded-full text-ink/60 hover:bg-soft-pink hover:text-ink transition-colors cursor-pointer"
+                    className="flex h-6 w-6 sm:h-5 sm:w-5 items-center justify-center rounded-full text-ink/60 hover:bg-soft-pink hover:text-ink transition-colors cursor-pointer"
                   >
-                    <X className="h-3 w-3" strokeWidth={2.4} />
+                    <X className="h-3.5 w-3.5 sm:h-3 sm:w-3" strokeWidth={2.4} />
                   </motion.button>
                 </motion.li>
               ))}

@@ -19,12 +19,12 @@ interface NavbarProps {
 export function IdeaMachineLogo({ light = false }: { light?: boolean }) {
   return (
     <span
-      className={`inline-flex items-baseline text-xl sm:text-2xl tracking-tight select-none ${light ? "text-white" : "text-ink"
+      className={`inline-flex items-baseline text-lg sm:text-2xl tracking-tight select-none ${light ? "text-white" : "text-ink"
         }`}
     >
       <span className="font-extrabold">hook</span>
       <span
-        className="ml-1.5 mr-[3px] inline-flex h-6 sm:h-[27px] items-center justify-center rounded-md border-[1.5px] border-[#252321] bg-[#FFF0A6] px-1.5 pb-[2px] font-mono text-lg sm:text-[21px] font-bold leading-none text-[#252321] shadow-[2px_2px_0px_#252321] -rotate-2"
+        className="ml-1 sm:ml-1.5 mr-[2px] sm:mr-[3px] inline-flex h-[22px] sm:h-[27px] items-center justify-center rounded-md border-[1.5px] border-[#252321] bg-[#FFF0A6] px-1.5 pb-[2px] font-mono text-base sm:text-[21px] font-bold leading-none text-[#252321] shadow-[2px_2px_0px_#252321] -rotate-2"
       >
         c
       </span>
@@ -49,7 +49,7 @@ export function Navbar({
     <header className="sticky top-0 z-30 border-b-[1.5px] border-ink/15 bg-cream/95 backdrop-blur-xs">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-15 sm:h-16 max-w-6xl items-center justify-between px-3 sm:px-6 lg:px-8"
       >
         <a
           href="#"
@@ -59,7 +59,7 @@ export function Navbar({
           <IdeaMachineLogo />
         </a>
 
-        <div className="flex items-center gap-2 sm:gap-5">
+        <div className="flex items-center gap-1.5 sm:gap-4">
           <a
             href="#how-it-works"
             className="hidden sm:inline-flex items-center text-sm font-semibold text-ink/85 hover:text-ink underline-offset-4 hover:underline transition-colors"
@@ -82,7 +82,7 @@ export function Navbar({
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
             title={theme === "dark" ? "Light mode" : "Dark mode"}
-            className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-ink bg-white text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-ink bg-white text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -107,7 +107,7 @@ export function Navbar({
             whileHover={TACTILE_HOVER}
             whileTap={TACTILE_TAP}
             onClick={onOpenHistory}
-            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
+            className="inline-flex h-9 sm:h-auto items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
             aria-label={`Open generation history (${historyCount} saved)`}
           >
             <History className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -125,7 +125,7 @@ export function Navbar({
             whileTap={TACTILE_TAP}
             onClick={onOpenSettings}
             aria-label="Open Studio Settings"
-            className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
+            className="inline-flex h-9 sm:h-auto items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-white px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-ink shadow-[2px_2px_0px_#252321] cursor-pointer"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2.2} />
             <span className="hidden sm:inline">Settings</span>

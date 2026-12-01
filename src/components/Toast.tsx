@@ -18,7 +18,7 @@ export function Toast({ toast }: ToastProps) {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-xs sm:max-w-sm"
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center sm:inset-x-auto sm:bottom-5 sm:right-5 sm:justify-end sm:max-w-sm"
     >
       <AnimatePresence>
         {toast && (
